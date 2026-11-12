@@ -205,4 +205,3 @@ raise SystemExit(1)
     with sync_lock(store):
         result = subprocess.run([sys.executable, '-c', code, str(store.directory)], capture_output=True, text=True, timeout=10)
     assert result.returncode == 5 and result.stdout.strip() == 'busy'
-
