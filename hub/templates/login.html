@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Sign in · Library Hub{% endblock %}
+{% block content %}
+<section class="intro"><p class="eyebrow">A quiet place for your reading</p><h1>Your library, at a glance.</h1><p>Sign in to see physical loans, holds, and pickup deadlines.</p></section>
+<section class="panel narrow"><h2>Private dashboard</h2>
+{% if error %}<p class="notice danger" role="alert">{{ error }}</p>{% endif %}
+<form action="/login" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><label for="password">Dashboard password</label><input id="password" type="password" name="password" required maxlength="1024" autocomplete="current-password" autofocus><button type="submit">Sign in</button></form>
+<p class="muted">Forgotten password? Run <code>./hubctl admin</code> in the local terminal to reset it. Library credentials are never requested here.</p></section>
+{% endblock %}

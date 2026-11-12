@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if [ ! -x "$ROOT/.venv/bin/python" ]; then
+    printf '%s\n' 'Missing .venv. Create it with Python 3.13 and install requirements.lock.' >&2
+    exit 1
+fi
+cd "$ROOT"
+exec "$ROOT/.venv/bin/python" -m hub.cli "$@"

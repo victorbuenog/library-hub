@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="intro dashboard-intro"><div><p class="eyebrow">Make room for your next read</p><h1>On your shelf.</h1><p>Due dates and pickup deadlines, together in one place.</p></div><div class="actions"><form method="post" action="/refresh"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit">Refresh libraries</button></form><form method="post" action="/logout"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit" class="secondary">Sign out</button></form></div></section>
+{% if notice %}<p class="notice" role="status">{{ notice }}</p>{% endif %}
+<nav class="filters" aria-label="Library filter"><a href="/" {% if not selected %}aria-current="page"{% endif %}>All libraries</a>{% for key,name in libraries.items() %}<a href="/?library={{ key }}" {% if selected == key %}aria-current="page"{% endif %}>{{ name }}</a>{% endfor %}</nav>
+<section class="status-grid" aria-label="Connection and sync status">
+{% for state in states %}<article class="panel status-card"><p class="eyebrow">{{ state.library_id }}</p><h2>{{ state.name }}</h2>
+{% if not state.connected %}<span class="badge">Account not connected</span><p>Use <code>./hubctl connect {{ state.library_id }}</code> in your terminal.</p>
+{% elif not state.last_success %}<span class="badge warn">Awaiting first successful sync</span><p>This is not a count of zero loans or holds.</p>
+{% elif state.stale %}<span class="badge warn">Stale · showing saved snapshot</span>
+{% else %}<span class="badge good">Snapshot up to date</span>{% endif %}
+{% if state.error %}<p class="error-text">{{ state.error }}</p>{% endif %}
+<dl><dt>Last attempt (UTC)</dt><dd>{{ state.last_attempt or 'Not yet attempted' }}</dd><dt>Last success (UTC)</dt><dd>{{ state.last_success or 'No successful snapshot' }}</dd></dl></article>{% endfor %}
+</section>
+<section class="panel collection"><div class="section-heading"><h2>Loans &amp; holds</h2><span class="muted">Soonest deadline first · Los Angeles dates</span></div>
+{% if items %}<div class="table-wrap"><table><thead><tr><th scope="col">Title / library</th><th scope="col">Type / status</th><th scope="col">Deadline</th></tr></thead><tbody>
+{% for item in items %}{% set deadline = item.due_date or item.pickup_deadline %}<tr><td><strong>{{ item.title }}</strong>{% if item.author %}<span class="subline">{{ item.author }}</span>{% endif %}<span class="subline">{{ item.library_name }}</span>{% if item.pickup_location %}<span class="subline">Pickup: {{ item.pickup_location }}</span>{% endif %}</td><td><span class="badge">{{ 'Loan' if item.kind == 'loan' else 'Hold' }}</span><span class="subline">{{ item.status }}</span>{% if item.queue_position is not none %}<span class="subline">Queue position: {{ item.queue_position }}</span>{% endif %}</td><td class="deadline {% if deadline and deadline < today %}overdue{% endif %}">{% if deadline %}<span class="subline">{{ 'Due' if item.due_date else 'Pick up by' }}</span><time datetime="{{ deadline }}">{{ deadline }}</time>{% if deadline < today %}<span class="subline">Deadline passed</span>{% endif %}{% else %}<span class="muted">No deadline reported</span>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>
+{% elif has_snapshot %}<div class="empty"><h3>No items in the available snapshots.</h3><p>Unconnected or failed libraries above may still have loans or holds. Saved snapshots are not live account balances.</p></div>
+{% else %}<div class="empty"><div class="book-icon" aria-hidden="true">▤</div><h3>Your reading list will appear here.</h3><p>Connect a library in your terminal, then complete a successful sync. Until then, no account totals are available.</p></div>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Local setup · Library Hub{% endblock %}
+{% block content %}
+<section class="intro"><p class="eyebrow">Your shelves, together</p><h1>Set up your private hub.</h1><p>Account data stays locked until the dashboard administrator is configured locally.</p></section>
+<section class="panel narrow"><h2>Finish setup in a terminal</h2><ol><li>From the project directory, run <code>./hubctl admin</code>.</li><li>Connect each library with <code>./hubctl connect paloalto</code>, <code>./hubctl connect sjpl</code>, and <code>./hubctl connect sunnyvale</code>.</li><li>Return here and <a href="/login">sign in</a> over HTTPS.</li></ol><p class="muted">Credentials are entered only at hidden terminal prompts, never in this website. The live connector is not integrated yet; connected accounts will explicitly report that limitation rather than show invented loans.</p></section>
+{% endblock %}
