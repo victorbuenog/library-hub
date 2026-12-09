@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% block title %}Sales · Library Hub{% endblock %}
+{% macro external_link(url, text, description='') %}
+  {% if url and url.startswith('https://') %}
+    <a class="sales-action" href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ text }}<span class="visually-hidden">{% if description %} — {{ description }}{% endif %} (opens in a new tab)</span></a>
+  {% endif %}
+{% endmacro %}
+{% macro published(value) %}
+  {% if not value %}Not published
+  {% elif value is string %}<span class="sales-published">{{ value }}</span>
+  {% elif value is sequence and value is not mapping %}<ul>{% for item in value %}<li>{{ item }}</li>{% endfor %}</ul>
+  {% else %}Not published
+  {% endif %}
+{% endmacro %}
+{% block content %}
+<div class="sales-page">
+  <section class="intro sales-intro">
+    <p class="eyebrow">Public library &amp; Friends sales</p>
+    <h1>Sales</h1>
+    <p><strong>Next two months:</strong> {{ sales.range_label }}</p>
+    <p>Sales for your enabled libraries, including those that don’t explicitly advertise video. Check the official listing before traveling. Times are Pacific.</p>
+    {% set discoveries = sales.networks|selectattr('discovery', 'defined')|map(attribute='discovery')|list %}
+    <p>{% if sales.networks|rejectattr('status', 'equalto', 'ok')|list or discoveries|rejectattr('status', 'equalto', 'checked')|list %}Listings may be incomplete. {% endif %}<a href="#sales-sources">See source coverage and check dates</a>.</p>
+  </section>
+
+  <section class="sales-section" aria-labelledby="sales-upcoming">
+    <h2 id="sales-upcoming">Upcoming sales</h2>
+    {% if sales.events %}
+      <p class="muted">“Add to Google Calendar” opens a draft with public event details. Nothing is added until you save it in Google Calendar.</p>
+      <ul class="sales-events" role="list">
+        {% for sale in sales.events %}
+          <li>
+            <article class="panel sales-card" aria-labelledby="sale-title-{{ loop.index }}">
+              <div class="sales-card-head">
+                <div>
+                  <h3 id="sale-title-{{ loop.index }}">{{ sale.title }}</h3>
+                  <p class="sales-place">{{ sale.network_name }} · {{ sale.location or 'Location not published' }}</p>
+                  <p class="sales-place">{{ sale.date_range_label }} · {{ sale.duration_days }} {{ 'day' if sale.duration_days == 1 else 'days' }}</p>
+                </div>
+                {% if sale.video is sameas true %}
+                  <strong class="sales-video sales-video-confirmed">{{ sale.video_label }}</strong>
+                {% else %}
+                  <span class="sales-video">{{ sale.video_label }}</span>
+                {% endif %}
+              </div>
+              {% if sale.cancelled %}
+                <p><strong>{{ 'Previously reported canceled — verify with the organizer' if sale.cancellation_source.stale or sale.cancellation_source.unavailable else 'Canceled by the organizer' }}</strong></p>
+              {% elif sale.discovery_primary and sale.calendar_unverified %}
+                <p><strong>Discovery listing not recently confirmed — verify dates and details with the source.</strong></p>
+              {% endif %}
+              <dl class="sales-details">
+                <div><dt>Membership &amp; access</dt><dd>{{ published(sale.preview) }}</dd></div>
+                <div><dt>Prices</dt><dd>{{ published(sale.prices) }}</dd></div>
+                <div><dt>What’s sold</dt><dd>{{ published(sale.inventory) }}</dd></div>
+                {% if sale.notes %}<div><dt>Other details</dt><dd>{{ published(sale.notes) }}</dd></div>{% endif %}
+              </dl>
+              {% if sale.sessions %}
+                <h4 class="sales-sessions-title">Sale sessions</h4>
+                <ul class="sales-sessions" role="list">
+                  {% for session in sale.sessions %}
+                    <li class="sales-session">
+                      <div>
+                        <time datetime="{{ session.date }}"><strong>{{ session.date_label }}</strong></time>
+                        <span> · {{ session.time_label or 'Hours not published' }}</span>
+                        {% if session.discovery_hours %}<span> · Organizer-published hours</span>{% endif %}
+                        {% if session.discovery_location %}<span> · {{ session.discovery_location }}</span>{% endif %}
+                        {% if session.label %}<span> · {{ session.label }}</span>{% endif %}
+                        {% if session.preview %}<span> · Preview</span>{% endif %}
+                        {% if session.is_past %}<span> · Past session</span>{% endif %}
+                      </div>
+                      {% if not session.is_past and session.calendar_url %}
+                        {% set calendar_text = 'Add to Google Calendar' if session.has_announced_hours else 'Add to Google Calendar (date only)' %}
+                        {{ external_link(session.calendar_url, calendar_text, sale.title ~ ', ' ~ session.date_label ~ (', ' ~ session.label if session.label else '')) }}
+                      {% endif %}
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+              <div class="sales-links">
+                {% if sale.in_window_day_count > 1 and sale.calendar_url %}
+                  {{ external_link(sale.calendar_url, 'Add sale dates to Google Calendar (all-day)', sale.title) }}
+                {% endif %}
+                {% if (not sale.additional_sources or sale.source_url not in sale.additional_sources|map(attribute='url')|list) and not sale.discovery_primary %}
+                  {{ external_link(sale.source_url, 'Official sale source', sale.title) }}
+                {% endif %}
+                {% if sale.cancellation_source %}
+                  {{ external_link(sale.cancellation_source.url, 'Official organizer cancellation notice', sale.title) }}
+                {% endif %}
+              </div>
+              {% if sale.additional_sources %}
+                <ul class="sales-sessions" role="list" aria-label="Public sources and additional details">
+                  {% for source in sale.additional_sources %}
+                    <li>
+                      <div class="sales-links">
+                        {{ external_link(source.url, source.label, sale.title) }}
+                        {{ external_link(source.profile_url, 'Public social profile', sale.title) }}
+                      </div>
+                      <p class="muted sales-source-note">Seen <time datetime="{{ source.observed_at }}">{{ source.observed_at[:10] }}</time>{% if source.stale %} · Older observation — verify details{% endif %}{% if source.unavailable %} · Latest check unavailable{% endif %}</p>
+                      {% if source.added %}<p class="sales-source-note">Provides: {{ source.added|join(', ') }}</p>{% endif %}
+                      {% if source.details %}
+                        <dl class="sales-details">
+                          {% for detail in source.details %}<div><dt>{{ detail.label }} reported by this source</dt><dd>{{ published(detail.value) }}</dd></div>{% endfor %}
+                        </dl>
+                      {% endif %}
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </article>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="panel sales-card">
+        <p>No dated sales are listed for this window in the available sources. That doesn’t mean there are no sales; some dates may be unpublished or not covered.</p>
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="sales-section" aria-labelledby="sales-sources">
+    <h2 id="sales-sources">Source coverage by library</h2>
+    <p class="muted">Check dates describe when a source was last verified, not when its organizer will publish new dates.</p>
+    {% set statuses = {
+      'ok': 'Source checked', 'stale': 'Stale source — verify dates',
+      'unavailable': 'Source unavailable', 'manual': 'Manual verification',
+      'unsupported': 'No supported sale source',
+    } %}
+    {% set discovery_statuses = {
+      'checked': 'Organizer discovery checked', 'stale': 'Organizer discovery stale — verify dates',
+      'partial': 'Organizer discovery partially checked', 'unavailable': 'Organizer discovery unavailable',
+    } %}
+    <ul class="sales-networks" role="list">
+      {% for network in sales.networks %}
+        {% set needs_check = network.status != 'ok' %}
+        {% set discovery = network.discovery %}
+        {% set discovery_attention = discovery and discovery.status != 'checked' %}
+        <li class="panel sales-card{% if needs_check or discovery_attention %} sales-network-attention{% endif %}">
+          <h3>{{ network.name }}</h3>
+          <p class="sales-network-status"><span class="sales-status{% if needs_check %} sales-status-attention{% endif %}">{{ statuses.get(network.status, 'Source status unknown') }}</span></p>
+          {% if network.checked_at %}<p class="sales-source-note">Last successfully checked: <time datetime="{{ network.checked_at }}">{{ network.checked_at[:10] }}</time></p>
+          {% else %}<p class="muted sales-source-note">Check date unavailable.</p>{% endif %}
+          {% if network.note %}<p class="sales-source-note">{{ network.note }}</p>{% endif %}
+          {% if network.event_count %}<p class="sales-source-note">{{ network.event_count }} listed {{ 'sale' if network.event_count == 1 else 'sales' }} in this window</p>
+          {% elif network.status == 'ok' %}<p class="sales-source-note">No dated sales in this window in the checked source.</p>{% endif %}
+          {{ external_link(network.source_url, 'Official source', network.name) }}
+          {% if discovery %}
+            <p class="sales-network-status"><span class="sales-status{% if discovery_attention %} sales-status-attention{% endif %}">{{ discovery_statuses[discovery.status] }}</span></p>
+            {% if discovery.checked_at %}<p class="sales-source-note">Last discovery check: <time datetime="{{ discovery.checked_at }}">{{ discovery.checked_at[:10] }}</time></p>{% endif %}
+            {% if discovery.stale and discovery.status != 'stale' %}<p class="sales-source-note">Discovery check is stale — verify dates.</p>{% endif %}
+            {% if discovery.sources %}
+              <details>
+                <summary>Discovery source checks</summary>
+                <ul role="list">
+                  {% for source in discovery.sources %}
+                    <li>{{ external_link(source.url, source.url, network.name) }}{% if source.status %} · {{ source.status|replace('_', ' ') }}{% endif %}</li>
+                  {% endfor %}
+                </ul>
+              </details>
+            {% endif %}
+          {% endif %}
+        </li>
+      {% else %}
+        <li class="panel sales-card"><p>No libraries are enabled. Manage your libraries in <a href="/settings">Settings</a>.</p></li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Settings · Library Hub{% endblock %}
+{% block content %}
+<section class="intro"><p class="eyebrow">Private settings</p><h1>Libraries &amp; household cards</h1><p>Manage multiple cards independently under each library. This is one private household dashboard, not separate user logins. Pausing a library or card keeps its credentials and saved items so you can reactivate it.</p><form method="post" action="/refresh?return_to=settings" enctype="application/x-www-form-urlencoded"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit">Refresh libraries</button></form></section>
+{% if request.query_params.get('saved') == '1' %}<p class="notice" role="status">Credentials saved. Authentication not verified; choose Refresh libraries to test access.</p>{% endif %}
+{% if request.query_params.get('added') == '1' %}<p class="notice" role="status">Library added. No provider was contacted. Save credentials, then refresh to verify authentication.</p>{% endif %}
+{% if request.query_params.get('updated') == '1' %}<p class="notice" role="status">Library settings updated. Credentials and saved snapshots have been retained.</p>{% endif %}
+{% if request.query_params.get('card_added') == '1' %}<p class="notice" role="status">Card added. Authentication not verified; refresh to test this card’s access. Other cards were not changed.</p>{% endif %}
+{% if request.query_params.get('card_updated') == '1' %}<p class="notice" role="status">Card label and syncing settings updated. Credentials and saved items were retained.</p>{% endif %}
+{% if request.query_params.get('refreshed') == '1' %}<p class="notice" role="status">Refresh finished. Check each card’s sync status below; some cards may need attention.</p>{% endif %}
+<section class="panel add-library" aria-labelledby="add-library-title">
+  <h2 id="add-library-title">Add a library</h2>
+  <p>Supported additions are BiblioCommons catalogs and the Mountain View Public Library preset below. Enter the catalog’s HTTPS origin, such as <code>https://seattle.bibliocommons.com</code>, with a lowercase catalog name and no extra path, port, query, or fragment. A single trailing slash is allowed. Other catalog systems are not supported yet. Adding a catalog does not contact it or verify account access.</p>
+  <form method="post" action="/settings/libraries/add" enctype="application/x-www-form-urlencoded" class="settings-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label for="add-name">Display name<input id="add-name" name="name" required maxlength="120" autocomplete="off"></label>
+    <label for="add-url">Supported catalog URL<input id="add-url" type="url" name="catalog_url" required placeholder="https://seattle.bibliocommons.com" autocomplete="off" aria-describedby="catalog-help"></label>
+    <p class="muted" id="catalog-help">Catalog IDs and origins cannot be changed after adding. Existing catalogs are never replaced.</p>
+    <button type="submit">Add library</button>
+  </form>
+  <div class="library-preset">
+    <h3>Mountain View Public Library</h3>
+    <p>This preset adds only the library; it does not copy another library’s credentials or contact the catalog. Save this library’s card number and PIN separately after adding.</p>
+    {% if 'mountainview' not in states %}<form method="post" action="/settings/libraries/add" enctype="application/x-www-form-urlencoded">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="name" value="Mountain View Public Library">
+      <input type="hidden" name="catalog_url" value="https://librarycatalog.mountainview.gov/">
+      <button type="submit" class="secondary">Add Mountain View Public Library</button>
+    </form>{% else %}<p>Already registered. Manage the Mountain View library below.</p>{% endif %}
+  </div>
+</section>
+<div class="library-settings">
+{% for library in definitions %}{% set library_id = library.library_id %}{% set state = states[library_id] %}
+<section class="panel library-settings-card" aria-labelledby="library-{{ library_id }}">
+  <h2 id="library-{{ library_id }}">{{ library.name }}</h2>
+  <p><span class="badge {{ 'good' if library.enabled else 'warn' }}">{{ 'Shown & synced' if library.enabled else 'Hidden & paused' }}</span></p>
+  <p class="catalog-origin">Catalog: <code>{{ library.catalog_url }}</code><span class="subline">ID: {{ library_id }} · Catalog origin and ID are fixed.</span></p>
+  <form method="post" action="/settings/libraries/{{ library_id }}" enctype="application/x-www-form-urlencoded" class="settings-form metadata-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label for="name-{{ library_id }}">Display name<input id="name-{{ library_id }}" name="name" value="{{ library.name }}" required maxlength="120" autocomplete="off"></label>
+    <label for="enabled-{{ library_id }}">Visibility and syncing<select id="enabled-{{ library_id }}" name="enabled"><option value="true" {% if library.enabled %}selected{% endif %}>Shown &amp; synced</option><option value="false" {% if not library.enabled %}selected{% endif %}>Hidden &amp; paused</option></select></label>
+    <p class="muted">Hiding pauses syncing and removes this library from the dashboard and API. Re-enabling restores its saved items; nothing is deleted.</p>
+    <button type="submit" class="secondary">Save library settings</button>
+  </form>
+  <div class="credential-section">
+    <h3>Household cards</h3>
+    <p>Use <strong>Add another card</strong> for your partner; do not overwrite your primary card. Card labels identify whose loans and holds you are viewing.</p>
+    {% for card in card_groups[library_id] %}
+    <article aria-labelledby="card-title-{{ card.card_id }}">
+      <h4 id="card-title-{{ card.card_id }}">{{ card.label }}{% if card.is_default %} <span class="muted">· Primary card</span>{% endif %}</h4>
+      <p><span class="badge {{ 'good' if card.enabled and library.enabled else 'warn' }}">{{ 'Shown & synced' if card.enabled and library.enabled else 'Hidden & paused' }}</span><span class="subline">Card number: {{ card.masked_number or 'Not configured' }}</span></p>
+      <p>{% if not card.connected %}Credentials not configured · Authentication not verified{% elif not card.last_success %}Credentials saved · Authentication not verified{% elif card.stale %}Stale · Showing this card’s saved snapshot{% else %}Snapshot up to date{% endif %}</p>
+      <p class="subline">Last attempt (UTC): {{ card.last_attempt or 'Not yet attempted' }}<br>Last successful sync (UTC): {{ card.last_success or 'No successful sync yet' }}</p>
+      {% if card.error %}<p class="error-text">{{ card.error }}</p>{% endif %}
+      <details><summary>Edit details · {{ card.label }}</summary>
+        <form method="post" action="/settings/cards/{{ card.card_id }}" enctype="application/x-www-form-urlencoded" class="settings-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <label for="label-{{ card.card_id }}">Card label<input id="label-{{ card.card_id }}" name="label" value="{{ card.label }}" required maxlength="120" autocomplete="off"></label>
+          <label for="card-enabled-{{ card.card_id }}">Card visibility and syncing<select id="card-enabled-{{ card.card_id }}" name="enabled"><option value="true" {% if card.enabled %}selected{% endif %}>Shown &amp; synced</option><option value="false" {% if not card.enabled %}selected{% endif %}>Hidden &amp; paused</option></select></label>
+          <p class="muted">Changing the label does not change credentials. Pausing keeps this card’s saved items and credentials. A paused library must also be re-enabled before its cards sync.</p>
+          <button type="submit" class="secondary">Save card settings</button>
+        </form>
+        <h5>Update credentials</h5>
+        <p>Credentials are encrypted locally and never prefilled. {% if card.connected %}Leave one field blank to keep its stored value; enter at least one update.{% else %}Initial setup requires both card number and PIN.{% endif %} Saving does not verify authentication. If credentials change, this card’s old items are archived and hidden until a successful sync, so another patron’s items are not shown as yours. Other cards are unaffected.</p>
+        <form method="post" action="{{ '/settings/' ~ library_id if card.is_default else '/settings/cards/' ~ card.card_id ~ '/credentials' }}" enctype="application/x-www-form-urlencoded" class="settings-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <label for="number-{{ card.card_id }}">Library card number<input id="number-{{ card.card_id }}" name="card_number" autocomplete="off" {% if not card.connected %}required{% endif %} maxlength="1024"></label>
+          <label for="pin-{{ card.card_id }}">PIN or password<input id="pin-{{ card.card_id }}" name="pin" type="password" autocomplete="new-password" {% if not card.connected %}required{% endif %} maxlength="1024"></label>
+          <button type="submit">Save credentials</button>
+        </form>
+      </details>
+      {% if card.connected %}<details><summary>Reveal saved credentials · {{ card.label }}</summary>
+        <p>Only reveal on a private screen. Re-enter your <strong>dashboard password</strong>, not the library PIN. The next page shows this card’s full number and PIN; returning to Settings hides them again.</p>
+        <form method="post" action="/settings/cards/{{ card.card_id }}/reveal" enctype="application/x-www-form-urlencoded" class="settings-form" autocomplete="off">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <label for="reveal-{{ card.card_id }}">Dashboard password<input id="reveal-{{ card.card_id }}" name="dashboard_password" type="password" required maxlength="1024" autocomplete="off"></label>
+          <button type="submit" class="secondary">Reveal saved credentials</button>
+        </form>
+      </details>{% endif %}
+    </article>
+    {% endfor %}
+    <details><summary>Add another card</summary>
+      <p>Add your partner’s own card number and PIN. No credentials are copied from another card, and the primary card is not replaced.</p>
+      <form method="post" action="/settings/libraries/{{ library_id }}/cards" enctype="application/x-www-form-urlencoded" class="settings-form" autocomplete="off">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label for="add-label-{{ library_id }}">Card label<input id="add-label-{{ library_id }}" name="label" placeholder="Partner" required maxlength="120" autocomplete="off"></label>
+        <label for="add-card-{{ library_id }}">Library card number<input id="add-card-{{ library_id }}" name="card_number" required maxlength="1024" autocomplete="off"></label>
+        <label for="add-pin-{{ library_id }}">PIN or password<input id="add-pin-{{ library_id }}" name="pin" type="password" required maxlength="1024" autocomplete="new-password"></label>
+        <button type="submit">Add another card</button>
+      </form>
+    </details>
+  </div>
+</section>
+{% endfor %}
+</div>
+{% endblock %}

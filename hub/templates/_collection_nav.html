@@ -1,0 +1,6 @@
+<nav class="collection-tabs" aria-label="Library activity">
+  <a href="{{ collection_url('loans') }}" {% if tab == 'loans' %}aria-current="page"{% endif %}>Loans{% if has_snapshot %} <span class="tab-count">{{ summary_counts.loan }} loans</span>{% endif %}</a>
+  <a href="{{ collection_url('holds') }}" {% if tab == 'holds' %}aria-current="page"{% endif %}>Holds{% if has_snapshot %} <span class="tab-count">{{ summary_counts.hold }} holds</span>{% endif %}</a>
+  <a href="{{ collection_url('calendar', month=request.query_params.get('month') if tab == 'calendar' else None) }}" {% if tab == 'calendar' %}aria-current="page"{% endif %}>Calendar</a>
+  <a href="/library-info">Library Info</a>
+</nav>

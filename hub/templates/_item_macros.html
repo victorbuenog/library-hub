@@ -1,0 +1,21 @@
+{% macro title_metadata(item, heading=false) -%}
+{% if heading %}<h3>{{ item.title }}</h3>{% else %}<strong>{{ item.title }}</strong>{% endif %}
+{% if item.author %}<span class="subline">{{ item.author }}</span>{% endif %}
+<span class="subline">{{ item.library_name }}</span>
+{% if item.pickup_location %}<span class="subline">Pickup: {{ item.pickup_location }}</span>{% endif %}
+{%- endmacro %}
+{% macro type_metadata(item) -%}
+<span class="badge">{{ 'Loan' if item.kind == 'loan' else 'Hold' }}</span>
+<span class="subline">{{ item.status }}</span><span class="subline">Format: {{ item.format or 'Not reported' }}</span>
+{% if item.queue_position is not none %}<span class="subline">Queue position: {{ item.queue_position }}</span>{% endif %}
+{%- endmacro %}
+{% macro deadline_metadata(item, today) -%}
+{% set deadline = item.due_date if item.kind == 'loan' else item.pickup_deadline %}
+<div class="deadline {% if deadline and deadline < today %}overdue{% endif %}">{% if deadline %}<span class="subline">{{ 'Due' if item.kind == 'loan' else 'Pick up by' }}</span><time datetime="{{ deadline }}">{{ deadline }}</time>{% if deadline < today %}<span class="subline">Deadline passed</span>{% endif %}{% else %}<span class="muted">No deadline reported</span>{% endif %}</div>
+{%- endmacro %}
+{% macro calendar_titles(items) -%}
+{% if items %}
+<ul class="calendar-visible-titles">{% for item in items[:3] %}<li class="calendar-item" title="{{ item.title }}">{{ item.title }}</li>{% endfor %}</ul>
+{% if items|length > 3 %}<details class="calendar-more"><summary>Show {{ items|length - 3 }} more</summary><ul class="calendar-overflow-titles">{% for item in items[3:] %}<li class="calendar-item" title="{{ item.title }}">{{ item.title }}</li>{% endfor %}</ul></details>{% endif %}
+{% endif %}
+{%- endmacro %}

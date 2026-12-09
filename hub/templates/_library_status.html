@@ -1,0 +1,13 @@
+<details id="library-status" class="library-status"><summary>Library status <span class="muted">· Connection and sync details{% if any_attention %} · Attention needed{% endif %}</span></summary>
+<div class="status-grid" aria-label="Connection and sync status">
+{% for state in states %}{% set health = visible_cards[0] if selected_card else state %}<article class="panel status-card"><p class="eyebrow">{{ state.library_id }}</p><h2>{{ state.name }}</h2>
+{% if not health.connected %}<span class="badge">Credentials not configured</span><p><a href="/settings">Add credentials in Settings</a>, then choose Refresh libraries. Authentication is not verified until a successful sync.</p>
+{% elif not health.last_success %}<span class="badge warn">Credentials saved · authentication not verified</span><p>No successful authenticated sync yet; this is not a count of zero loans or holds.</p>
+{% elif health.stale %}<span class="badge warn">Stale · showing saved snapshot</span>
+{% else %}<span class="badge good">Snapshot up to date</span>{% endif %}
+{% if health.error %}<p class="error-text">{{ health.error }}</p>{% endif %}
+<dl><dt>Last attempt (UTC)</dt><dd>{{ health.last_attempt or 'Not yet attempted' }}</dd><dt>Last success (UTC)</dt><dd>{{ health.last_success or 'No successful snapshot' }}</dd></dl>
+{% for card in visible_cards if card.library_id == state.library_id %}<section aria-label="{{ card.label }} sync status"><h3>{{ card.label }}</h3><p>{% if not card.connected %}Credentials not configured{% elif not card.last_success %}Credentials saved · Authentication not verified{% elif card.stale %}Stale · Showing saved snapshot{% else %}Snapshot up to date{% endif %}</p>{% if card.error %}<p class="error-text">{{ card.error }}</p>{% endif %}<p class="subline">Last attempt: {{ card.last_attempt or 'Not yet attempted' }}<br>Last success: {{ card.last_success or 'No successful snapshot' }}</p></section>{% endfor %}
+</article>{% else %}<p class="muted">No enabled libraries. Manage libraries in <a href="/settings">Settings</a>.</p>{% endfor %}
+</div>
+</details>

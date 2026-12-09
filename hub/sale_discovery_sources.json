@@ -1,0 +1,27 @@
+{
+  "mountainview": {
+    "web_hosts": ["mvlibraryfriends.org", "www.mvlibraryfriends.org", "mountainview.libcal.com", "library.mountainview.gov"],
+    "starting_pages": ["https://mvlibraryfriends.org/book-sales/", "https://mvlibraryfriends.org/", "https://mountainview.libcal.com/calendar/libraryevents"],
+    "social_profiles": ["https://www.instagram.com/mv_library_friends/"]
+  },
+  "paloalto": {
+    "web_hosts": ["www.fopal.org", "fopal.org", "library.cityofpaloalto.org", "paloalto.bibliocommons.com"],
+    "starting_pages": ["https://www.fopal.org/book-sale-info", "https://www.fopal.org/2027-book-sale-dates"],
+    "social_profiles": ["https://www.instagram.com/friendsofthepaloaltolibrary", "https://www.facebook.com/fopal.org", "https://bsky.app/profile/fopal.bsky.social"]
+  },
+  "sccl": {
+    "web_hosts": ["sccl.bibliocommons.com", "sccld.org", "www.sccld.org", "friendsofthemilpitaslibrary.org", "www.friendsofthemilpitaslibrary.org", "www.campbellfol.org", "campbellfol.org", "friendsofgilroylibrary.org", "www.friendsofgilroylibrary.org", "www.losaltoslibraryfriends.org", "losaltoslibraryfriends.org", "www.friendsofcupertinolibrary.org", "friendsofcupertinolibrary.org", "friendsmhlibrary.org", "www.friendsmhlibrary.org", "www.fslonline.org", "fslonline.org"],
+    "starting_pages": ["https://sccl.bibliocommons.com/v2/events?q=book%20sale", "https://friendsofthemilpitaslibrary.org/booksales.php", "https://www.campbellfol.org/book-sales/", "https://friendsofgilroylibrary.org/", "https://www.losaltoslibraryfriends.org/", "https://www.friendsofcupertinolibrary.org/used-book-sales/", "https://friendsmhlibrary.org/events", "https://www.fslonline.org/bookgoround"],
+    "social_profiles": ["https://www.facebook.com/Friends-of-the-Milpitas-Library-2013764008693466", "https://www.instagram.com/foml_publicity/", "https://www.facebook.com/fotcampbelllibrary", "https://www.instagram.com/friendsofcampbelllibrary", "https://www.facebook.com/FriendsofLosAltosLibrary/", "https://www.instagram.com/LosAltosLibraryFriends/", "https://www.facebook.com/SCCLD/", "https://www.instagram.com/SCCLD/", "https://www.facebook.com/BookGoRoundSaratoga/", "https://www.instagram.com/bookgoroundsaratoga/"]
+  },
+  "sjpl": {
+    "web_hosts": ["sjpl.bibliocommons.com", "www.sjpl.org", "sjpl.org"],
+    "starting_pages": ["https://www.sjpl.org/friends/", "https://sjpl.bibliocommons.com/v2/events?types=5d65e9ae2f3a81f8aeaabb9f"],
+    "social_profiles": ["https://www.facebook.com/sanjoselibrary/", "https://www.instagram.com/sanjoselibrary/", "https://www.facebook.com/FOBL1/"]
+  },
+  "sunnyvale": {
+    "web_hosts": ["fotsvl.org", "www.fotsvl.org", "sunnyvale.libcal.com", "www.sunnyvale.ca.gov"],
+    "starting_pages": ["https://fotsvl.org/book-sales/", "https://sunnyvale.libcal.com/"],
+    "social_profiles": ["https://www.facebook.com/FriendsoftheSunnyvaleLibrary", "https://www.instagram.com/fotsvl/"]
+  }
+}

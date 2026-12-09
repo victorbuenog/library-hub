@@ -1,0 +1,10 @@
+[Unit]
+Description=Update Library Hub public sale listings weekly
+
+[Timer]
+OnCalendar=Mon *-*-* 08:00:00 America/Los_Angeles
+Persistent=true
+Unit=library-hub-sales.service
+
+[Install]
+WantedBy=timers.target

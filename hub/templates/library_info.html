@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Library Info · Library Hub{% endblock %}
+{% block content %}
+<section class="intro library-info-intro">
+  <div>
+    <p class="eyebrow">Public branch information</p>
+    <h1>Library Info</h1>
+    <p>Branch addresses and regular weekly hours. Hours may change for holidays or special events; check the official source before traveling.</p>
+  </div>
+</section>
+<nav class="collection-tabs" aria-label="Library Hub sections">
+  <a href="/">Loans</a>
+  <a href="/?tab=holds">Holds</a>
+  <a href="/calendar">Calendar</a>
+  <a href="/library-info" aria-current="page">Library Info</a>
+</nav>
+{% for group in groups %}
+<section class="panel library-network" aria-labelledby="network-{{ group.library_id }}">
+  <details class="library-network-disclosure">
+  <summary class="library-network-heading">
+    <div>
+      <h2 id="network-{{ group.library_id }}">{{ group.name }}</h2>
+      {% if group.verified_on %}<p class="muted">Hours verified {{ group.verified_on }}</p>{% endif %}
+    </div>
+    <span class="network-toggle-label" aria-hidden="true"></span>
+  </summary>
+  {% if group.source_url %}<p class="network-source"><a href="{{ group.source_url }}" target="_blank" rel="noopener noreferrer">Official location directory</a></p>{% endif %}
+  {% if group.branches %}
+  <div class="branch-grid">
+    {% for branch in group.branches %}
+    <article class="branch-card">
+      <h3>{{ branch.name }}</h3>
+      <address>{{ branch.address }}</address>
+      {% if branch.directions_url %}<p><a href="{{ branch.directions_url }}" target="_blank" rel="noopener noreferrer">Directions</a></p>{% endif %}
+      <div class="hours-table-wrap">
+        <table class="hours-table">
+          <caption>Regular hours — {{ branch.name }}</caption>
+          <tbody>
+            {% for day in weekdays %}
+            <tr{% if day == today %} class="today-hours"{% endif %}>
+              <th scope="row">{{ day }}{% if day == today %} <span class="today-label">Today</span>{% endif %}</th>
+              <td>{% if day == today %}<strong>{{ branch.hours[day] }}</strong>{% else %}{{ branch.hours[day] }}{% endif %}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if branch.source_url %}<p class="branch-source"><a href="{{ branch.source_url }}" target="_blank" rel="noopener noreferrer">Branch hours source</a></p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty-library-info">No verified branch schedule is available for this added catalog yet.</p>
+  {% endif %}
+  </details>
+</section>
+{% else %}
+<section class="panel empty"><h2>No libraries are registered</h2><p>Add a supported catalog in <a href="/settings">Settings</a> to show public branch information.</p></section>
+{% endfor %}
+{% endblock %}

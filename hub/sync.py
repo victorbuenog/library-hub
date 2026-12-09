@@ -5,7 +5,7 @@ import os
 import threading
 
 from hub import providers
-from hub.providers import LIBRARIES, require_library
+from hub.providers import require_library
 from hub.store import private_file
 
 
@@ -28,7 +28,7 @@ def sync_lock(store):
 
 ERRORS = {
     'NotConfigured': 'Account not connected. Use the local setup command.',
-    'ConnectorUnavailable': 'Live library connector is not integrated yet.',
+    'ConnectorUnavailable': 'Live library connector could not complete this sync. Check local account setup or try again later.',
     'IncompleteSnapshot': 'Incomplete library response; previous snapshot retained.',
     'InvalidSnapshot': 'Invalid library response; previous snapshot retained.',
     'SyncFailed': 'Library sync failed; previous snapshot retained. Check account setup or try later.',
@@ -40,27 +40,72 @@ class SyncService:
         self.store = store
         self.connector = connector or providers.fetch_snapshot
 
-    def sync(self, library_id=None):
-        libraries = [require_library(library_id)] if library_id else list(LIBRARIES)
+    def sync(self, library_id=None, *, card_id=None):
         results = {}
         with sync_lock(self.store):
+            any_success = False
+            registry = self.store.libraries()
+            if card_id is not None:
+                with self.store.connection() as con:
+                    selected = self.store._require_card(con, card_id, include_disabled=False, library_id=library_id)
+                libraries = [selected['library_id']]
+            else:
+                libraries = ([require_library(library_id, registry)]
+                             if library_id is not None else list(registry))
+            active = self.store.cards()
             for identifier in libraries:
-                self.store.record_attempt(identifier)
+                members = [card for card in active if card['library_id'] == identifier
+                           and (card_id is None or card['card_id'] == card_id)]
+                configured = [card for card in members if card['connected']]
+                # Legacy default placeholders report NotConfigured, but are never
+                # contacted when a configured partner exists. Paused cards are
+                # excluded entirely; their credentials/state remain untouched.
+                targets = configured or [card for card in members if card['is_default']]
+                card_results = {}
+                for card in targets:
+                    cid = card['card_id']
+                    self.store.record_card_attempt(cid)
+                    try:
+                        credentials = self.store.get_card_credentials(cid)
+                        if self.connector is providers.fetch_snapshot:
+                            snapshot = self.connector(identifier, credentials, libraries=registry,
+                                                      catalogs=self.store.catalogs())
+                        else:
+                            # Injected connectors retain the legacy two-argument API.
+                            snapshot = self.connector(identifier, credentials)
+                        self.store.save_card_snapshot(cid, snapshot)
+                        any_success = True
+                    except Exception as error:
+                        # No upstream text, identifiers or secret material enters
+                        # logs/results/state. Each failure retains ONLY its rows.
+                        code = type(error).__name__ if type(error) in (
+                            providers.NotConfigured, providers.ConnectorUnavailable,
+                            providers.IncompleteSnapshot, providers.InvalidSnapshot,
+                        ) else 'SyncFailed'
+                        self.store.record_card_failure(cid, code, ERRORS[code])
+                        card_results[cid] = {'ok':False, 'error_code':code, 'error':ERRORS[code]}
+                    else:
+                        card_results[cid] = {'ok':True, 'error_code':None, 'error':None}
+                failures = [result for result in card_results.values() if not result['ok']]
+                result = dict(failures[0]) if failures else {'ok':True, 'error_code':None, 'error':None}
+                if not card_results:
+                    result = {'ok':False, 'error_code':'NotConfigured', 'error':ERRORS['NotConfigured']}
+                # Keep the exact legacy single-default result shape.
+                if len(card_results) > 1 or any(cid != identifier for cid in card_results):
+                    result['cards'] = card_results
+                results[identifier] = result
+            if any_success:
+                # The same lock protects snapshot replacement, reconciliation,
+                # and in-flight cover writes across app and CLI processes.
                 try:
-                    credentials = self.store.get_credentials(identifier)
-                    snapshot = self.connector(identifier, credentials)
-                    self.store.save_snapshot(identifier, snapshot)
-                except Exception as error:
-                    # Never persist/log exception messages, traceback or response bodies:
-                    # upstream failures may include card numbers, PINs and private data.
-                    code = type(error).__name__ if type(error) in (
-                        providers.NotConfigured, providers.ConnectorUnavailable,
-                        providers.IncompleteSnapshot, providers.InvalidSnapshot,
-                    ) else 'SyncFailed'
-                    self.store.record_failure(identifier, code, ERRORS[code])
-                    results[identifier] = {'ok':False, 'error_code':code, 'error':ERRORS[code]}
-                else:
-                    results[identifier] = {'ok':True, 'error_code':None, 'error':None}
+                    from hub.covers import PrivateCoverCache, active_cover_plans
+                    cache = PrivateCoverCache(self.store.directory)
+                    try:
+                        cache.reconcile(active_cover_plans(self.store))
+                    finally:
+                        cache.close()
+                except Exception:
+                    pass  # Cache failure must never turn a successful sync into failure.
         return results
 
 

@@ -1,0 +1,24 @@
+[Unit]
+Description=Private physical library loans and holds dashboard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/tank/Projects/Hermes/library-hub
+Environment=LIBRARY_HUB_DATA_DIR=/home/victorbuenog/.local/share/library-hub
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/tank/Projects/Hermes/library-hub/.venv/bin/python -m uvicorn hub.app:app --host 127.0.0.1 --port 8731 --proxy-headers --forwarded-allow-ips=127.0.0.1 --no-access-log
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/victorbuenog/.local/share/library-hub
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+LockPersonality=true
+
+[Install]
+WantedBy=default.target

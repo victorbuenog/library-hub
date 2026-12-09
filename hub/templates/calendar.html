@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "_item_macros.html" import calendar_titles %}
+{% block title %}Calendar · Library Hub{% endblock %}
+{% block content %}
+<section class="intro"><p class="eyebrow">Your library activity</p><h1>Calendar</h1><p>Loan due dates and hold pickup deadlines, exactly as reported. Los Angeles calendar dates.</p></section>
+{% include "_collection_nav.html" %}
+{% include "_filters.html" %}
+{% include "_snapshot_warning.html" %}
+<section class="panel collection" aria-labelledby="calendar-heading">
+  <div class="section-heading"><div><h2 id="calendar-heading">{{ calendar.month_label }}</h2>{% if has_snapshot %}<p class="collection-counts">{{ calendar.dated_count }} deadlines in this month <span class="muted">· {{ calendar.undated|length }} with no deadline reported</span></p>{% endif %}</div>
+    <nav class="month-navigation" aria-label="Calendar month">
+      {% if calendar.previous_month %}<a href="{{ collection_url('calendar', month=calendar.previous_month) }}" rel="prev">Previous month</a>{% else %}<span aria-disabled="true">Previous month</span>{% endif %}
+      <a href="{{ collection_url('calendar') }}">Today</a>
+      {% if calendar.next_month %}<a href="{{ collection_url('calendar', month=calendar.next_month) }}" rel="next">Next month</a>{% else %}<span aria-disabled="true">Next month</span>{% endif %}
+    </nav>
+  </div>
+{% if not libraries %}<div class="empty"><h3>No libraries are enabled</h3><p>Open <a href="/settings">Settings</a> to re-enable a library or add a supported catalog.</p></div>
+{% elif not has_snapshot %}<div class="empty"><h3>Your library deadlines will appear here.</h3><p><a href="/settings">Save library credentials in Settings</a>, then choose Refresh libraries on Loans or Holds. Until authentication succeeds, no account totals are available.</p></div>
+{% else %}
+  {% if not calendar.dated_count %}<p class="empty">No deadlines in this month in the available snapshots. Items without a reported deadline appear below. Saved snapshots are not live account balances.</p>{% endif %}
+  <div class="calendar-month-grid">
+    <table class="calendar-grid"><caption class="visually-hidden">{{ calendar.month_label }} loan due dates and hold pickup deadlines, Sunday first</caption>
+      <thead><tr>{% for day in ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'] %}<th scope="col">{{ day }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for week in calendar.weeks %}<tr>{% for cell in week %}{% if cell %}<td {% if cell.is_today %}class="is-today"{% endif %}><time class="day-number" datetime="{{ cell.date }}" {% if cell.is_today %}aria-current="date"{% endif %}>{{ cell.day }}{% if cell.is_today %}<span class="visually-hidden"> · Today</span>{% endif %}</time>{{ calendar_titles(cell['items']) }}</td>{% else %}<td class="calendar-padding"></td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody>
+    </table>
+  </div>
+  <div class="calendar-agenda"><h3>Deadlines this month</h3>{% for cell in calendar.agenda %}<section class="agenda-day"><h4><time datetime="{{ cell.date }}">{{ cell.date }}</time>{% if cell.is_today %} · Today{% endif %}</h4>{{ calendar_titles(cell['items']) }}</section>{% else %}<p class="muted">No dated items this month.</p>{% endfor %}</div>
+{% endif %}
+</section>
+{% if has_snapshot %}<section id="calendar-undated" class="panel undated-section" aria-labelledby="undated-heading"><h2 id="undated-heading">No deadline reported</h2><p>These loans and holds have no reported due date or pickup deadline. No date has been assumed.</p><div class="undated-items">{% if calendar.undated %}{{ calendar_titles(calendar.undated) }}{% else %}<p class="muted">All available items have reported deadlines.</p>{% endif %}</div></section>{% endif %}
+{% include "_library_status.html" %}
+{% endblock %}

@@ -1,22 +1,30 @@
 {% extends "base.html" %}
+{% from "_item_macros.html" import title_metadata, type_metadata, deadline_metadata %}
+{% block title %}{{ kind_label }} · Library Hub{% endblock %}
 {% block content %}
-<section class="intro dashboard-intro"><div><p class="eyebrow">Make room for your next read</p><h1>On your shelf.</h1><p>Due dates and pickup deadlines, together in one place.</p></div><div class="actions"><form method="post" action="/refresh"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit">Refresh libraries</button></form><form method="post" action="/logout"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit" class="secondary">Sign out</button></form></div></section>
+<section class="intro dashboard-intro"><div><p class="eyebrow">Your library activity</p><h1>{{ kind_label }}</h1><p>{{ 'Due dates and checked-out media across your libraries.' if tab == 'loans' else 'Pickup deadlines and queued media across your libraries.' }}</p></div><div class="actions"><form method="post" action="/refresh" enctype="application/x-www-form-urlencoded"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit">Refresh libraries</button></form><form method="post" action="/logout" enctype="application/x-www-form-urlencoded"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit" class="secondary">Sign out</button></form></div></section>
 {% if notice %}<p class="notice" role="status">{{ notice }}</p>{% endif %}
-<nav class="filters" aria-label="Library filter"><a href="/" {% if not selected %}aria-current="page"{% endif %}>All libraries</a>{% for key,name in libraries.items() %}<a href="/?library={{ key }}" {% if selected == key %}aria-current="page"{% endif %}>{{ name }}</a>{% endfor %}</nav>
-<section class="status-grid" aria-label="Connection and sync status">
-{% for state in states %}<article class="panel status-card"><p class="eyebrow">{{ state.library_id }}</p><h2>{{ state.name }}</h2>
-{% if not state.connected %}<span class="badge">Account not connected</span><p>Use <code>./hubctl connect {{ state.library_id }}</code> in your terminal.</p>
-{% elif not state.last_success %}<span class="badge warn">Awaiting first successful sync</span><p>This is not a count of zero loans or holds.</p>
-{% elif state.stale %}<span class="badge warn">Stale · showing saved snapshot</span>
-{% else %}<span class="badge good">Snapshot up to date</span>{% endif %}
-{% if state.error %}<p class="error-text">{{ state.error }}</p>{% endif %}
-<dl><dt>Last attempt (UTC)</dt><dd>{{ state.last_attempt or 'Not yet attempted' }}</dd><dt>Last success (UTC)</dt><dd>{{ state.last_success or 'No successful snapshot' }}</dd></dl></article>{% endfor %}
-</section>
-<section class="panel collection"><div class="section-heading"><h2>Loans &amp; holds</h2><span class="muted">Soonest deadline first · Los Angeles dates</span></div>
-{% if items %}<div class="table-wrap"><table><thead><tr><th scope="col">Title / library</th><th scope="col">Type / status</th><th scope="col">Deadline</th></tr></thead><tbody>
-{% for item in items %}{% set deadline = item.due_date or item.pickup_deadline %}<tr><td><strong>{{ item.title }}</strong>{% if item.author %}<span class="subline">{{ item.author }}</span>{% endif %}<span class="subline">{{ item.library_name }}</span>{% if item.pickup_location %}<span class="subline">Pickup: {{ item.pickup_location }}</span>{% endif %}</td><td><span class="badge">{{ 'Loan' if item.kind == 'loan' else 'Hold' }}</span><span class="subline">{{ item.status }}</span>{% if item.queue_position is not none %}<span class="subline">Queue position: {{ item.queue_position }}</span>{% endif %}</td><td class="deadline {% if deadline and deadline < today %}overdue{% endif %}">{% if deadline %}<span class="subline">{{ 'Due' if item.due_date else 'Pick up by' }}</span><time datetime="{{ deadline }}">{{ deadline }}</time>{% if deadline < today %}<span class="subline">Deadline passed</span>{% endif %}{% else %}<span class="muted">No deadline reported</span>{% endif %}</td></tr>{% endfor %}
+{% include "_collection_nav.html" %}
+{% include "_filters.html" %}
+{% include "_snapshot_warning.html" %}
+<section class="panel collection"><div class="section-heading"><div><h2>{{ kind_label }}</h2>{% if has_snapshot %}<p class="collection-counts">{{ items|length }} {{ kind_label|lower }} <span class="muted">in this view</span></p>{% endif %}</div><nav class="view-controls" aria-label="Collection view"><a href="{{ collection_url(view='list') }}" {% if view == 'list' %}aria-current="page"{% endif %}>List</a><a href="{{ collection_url(view='grid') }}" {% if view == 'grid' %}aria-current="page"{% endif %}>Grid</a></nav></div>
+<p class="muted collection-order">Soonest deadline first · Los Angeles dates</p>
+{% if items %}
+{% if view == 'grid' %}
+<p class="muted artwork-note">Artwork is fetched privately using library-provided identifiers when available. Book covers may also use Open Library; music may use MusicBrainz when configured. Matches can show a different edition. Local icons appear otherwise.</p>
+<ul class="item-grid" aria-label="{{ kind_label }} matching the selected library and media filters">
+{% for item in items %}{% set category = item_category(item) %}<li><article class="item-card"><div class="media-art media-art-{{ category }}"><span class="media-icon" aria-hidden="true"></span><span>{{ media_types[category] }}</span>{% set cover = cover_handles.get(item_identity(item)) %}{% if cover %}<img class="cover-image" data-cover-url="/covers/{{ cover }}" loading="lazy" alt="">{% endif %}</div><div class="item-card-body">{{ title_metadata(item, heading=true) }}<span class="subline">Card: {{ item.card_label }}</span>{% if item.material_scope == 'unclassified' %}<span class="badge warn">Format not verified</span>{% endif %}{{ type_metadata(item) }}{{ deadline_metadata(item, today) }}</div></article></li>{% endfor %}
+</ul>
+{% else %}
+<div class="table-wrap"><table><caption class="visually-hidden">{{ kind_label }} matching the selected library and media filters</caption><thead><tr><th scope="col">Title / library</th><th scope="col">Type / status</th><th scope="col">Deadline</th></tr></thead><tbody>
+{% for item in items %}<tr><td>{{ title_metadata(item) }}<span class="subline">Card: {{ item.card_label }}</span>{% if item.material_scope == 'unclassified' %}<span class="badge warn">Format not verified</span>{% endif %}</td><td>{{ type_metadata(item) }}</td><td>{{ deadline_metadata(item, today) }}</td></tr>{% endfor %}
 </tbody></table></div>
-{% elif has_snapshot %}<div class="empty"><h3>No items in the available snapshots.</h3><p>Unconnected or failed libraries above may still have loans or holds. Saved snapshots are not live account balances.</p></div>
-{% else %}<div class="empty"><div class="book-icon" aria-hidden="true">▤</div><h3>Your reading list will appear here.</h3><p>Connect a library in your terminal, then complete a successful sync. Until then, no account totals are available.</p></div>{% endif %}
+{% endif %}
+{% elif not libraries %}<div class="empty"><h3>No libraries are enabled</h3><p>Open <a href="/settings">Settings</a> to re-enable a library or add a supported catalog. Hidden libraries retain their credentials and saved items.</p></div>
+{% elif not has_snapshot %}<div class="empty"><h3>Your {{ kind_label|lower }} will appear here.</h3><p><a href="/settings">Save library credentials in Settings</a>, then choose Refresh libraries. Until authentication succeeds, no account totals are available.</p></div>
+{% elif selected_media %}<div class="empty"><h3>No {{ kind_label|lower }} match these filters.</h3><p>No {{ media_types[selected_media] }} {{ kind_label|lower }} appear in the available snapshots for this view. <a href="{{ filter_url(media='') }}">Show all media</a> or choose another library. Saved snapshots are not live account balances.</p></div>
+{% else %}<div class="empty"><h3>No {{ kind_label|lower }} in the available snapshots.</h3><p>{% if any_attention %}Unconfigured or failed libraries may still have {{ kind_label|lower }}. {% endif %}Saved snapshots are not live account balances.</p></div>{% endif %}
 </section>
+{% include "_library_status.html" %}
+{% if view == 'grid' %}<script src="/assets/covers.js" defer></script>{% endif %}
 {% endblock %}

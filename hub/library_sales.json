@@ -1,0 +1,163 @@
+{
+  "mountainview": {
+    "source_url": "https://mvlibraryfriends.org/book-sales/",
+    "status": "manual",
+    "checked_at": "2026-12-03T20:00:00-08:00",
+    "note": "Dates and hours come from the Friends’ published 2027 schedule. The organizer doesn’t list disc inventory or individual disc prices.",
+    "events": [
+      {
+        "title": "Friends of the Mountain View Library Book Sale",
+        "source_url": "https://mvlibraryfriends.org/book-sales/",
+        "location": "Bookmobile garage off Mercy Street, behind Mountain View Public Library, 585 Franklin Street, Mountain View, CA",
+        "video": false,
+        "inventory": "Used books. No DVD or Blu-ray inventory is listed for this sale.",
+        "prices": "Sunday fill-a-bag sale (bag price not posted), then $1 per foot during the bulk sale.",
+        "preview": "Saturday members’ hour from 9:30 to 10:30 a.m. before the public sale.",
+        "notes": "Cash, credit cards and Friends of the Library gift cards accepted.",
+        "sessions": [
+          {"date":"2027-01-30", "start":"09:30", "end":"10:30", "label":"Members’ hour", "preview":true},
+          {"date":"2027-01-30", "start":"10:30", "end":"16:00", "label":"General sale"},
+          {"date":"2027-01-31", "start":"11:00", "end":"14:00", "label":"Fill-a-bag sale"},
+          {"date":"2027-01-31", "start":"14:00", "end":"16:00", "label":"Bulk sale"}
+        ]
+      }
+    ],
+    "repeat_dates": [["2027-05-01", "2027-05-02"], ["2027-08-07", "2027-08-08"], ["2027-11-06", "2027-11-07"]]
+  },
+  "paloalto": {
+    "source_url": "https://www.fopal.org/book-sale-info",
+    "status": "manual",
+    "checked_at": "2026-12-03T20:00:00-08:00",
+    "note": "Dates come from the Friends’ published schedule. Check the organizer’s page for room hours and changes.",
+    "events": [
+      {
+        "title": "Friends of the Palo Alto Library Book Sale",
+        "source_url": "https://www.fopal.org/book-sale-info",
+        "location": "Cubberley Community Center, 4000 Middlefield Road, Palo Alto, CA 94303",
+        "video": true,
+        "inventory": "DVDs in the Main, Children’s and Bargain rooms; VHS in the Bargain Room. Also books, music, games and puzzles.",
+        "prices": "Bargain Room: $1 paperbacks, $2 hardcovers; Sunday: 50% off or $5 per bag. Individual disc prices not posted.",
+        "preview": "Saturday Main Room: tickets available at 8 a.m.; life members and sponsors enter at 9 a.m.; all Friends members at 10 a.m. Public entry starts at 11 a.m. The Bargain and Children’s rooms have their own public hours.",
+        "notes": "Cash, check, credit cards, Apple Pay, Zelle and PayPal accepted.",
+        "sessions": [
+          {"date": "2026-12-12", "start": "09:00", "end": "11:00", "preview": true, "label": "Main Room members’ early access (staggered entry)"},
+          {"date": "2026-12-12", "start": "09:30", "end": "16:00", "label": "Bargain Room – public"},
+          {"date": "2026-12-12", "start": "10:00", "end": "16:00", "label": "Children’s Room – public"},
+          {"date": "2026-12-12", "start": "11:00", "end": "16:00", "label": "Main Room – public"},
+          {"date": "2026-12-13", "start": "13:00", "end": "16:00", "label": "All rooms – public"}
+        ]
+      },
+      {
+        "title": "Friends of the Palo Alto Library Book Sale",
+        "source_url": "https://www.fopal.org/2027-book-sale-dates",
+        "location": "Cubberley Community Center, 4000 Middlefield Road, Palo Alto, CA 94303",
+        "video": true,
+        "inventory": "The regular sale lists DVDs, VHS, books, music, games and puzzles. Specific film and TV titles are not posted.",
+        "prices": "Standard Bargain Room policy: $1 paperbacks, $2 hardcovers; Sunday: 50% off or $5 per bag. Individual disc prices not posted.",
+        "notes": "The 2027 schedule posts dates; check the organizer’s sale page for exact room hours.",
+        "sessions": [{"date":"2027-01-09"}, {"date":"2027-01-10"}]
+      }
+    ],
+    "annual_2027": {
+      "dates": ["02-13/02-14", "03-13/03-14", "04-10/04-11", "05-08/05-09", "06-12/06-13", "07-10/07-11", "08-14/08-15", "09-11/09-12", "10-09/10-10", "11-13/11-14", "12-11/12-12"],
+      "early_dates": ["06-12", "12-11"]
+    }
+  },
+  "sccl": {
+    "source_url": "https://sccl.bibliocommons.com/v2/events?q=book%20sale",
+    "note": "County calendar plus published organizer details when available. Some independent Friends groups announce sales separately.",
+    "supplements": [
+      {
+        "match_title": "Campbell Library",
+        "title": "Friends of the Campbell Library Used Book Sale",
+        "source_url": "https://www.campbellfol.org/book-sales/",
+        "location": "Campbell Library, 77 Harrison Ave., Campbell, CA 95008",
+        "video": false,
+        "inventory": "The Friends’ sale page lists DVDs and Blu-rays for its December sale. January inventory has not been posted separately.",
+        "sessions": [{"date":"2027-01-09"}]
+      },
+      {
+        "match_title": "Campbell Library",
+        "title": "Friends of the Campbell Library Used Book Sale",
+        "source_url": "https://www.campbellfol.org/book-sales/",
+        "location": "Campbell Library, 77 Harrison Ave., Campbell, CA 95008",
+        "video": false,
+        "inventory": "The Friends’ sale page lists DVDs and Blu-rays for its December sale. February inventory has not been posted separately.",
+        "sessions": [{"date":"2027-02-13"}]
+      },
+      {
+        "match_title": "Campbell Library",
+        "title": "Friends of the Campbell Library Used Book Sale",
+        "source_url": "https://www.campbellfol.org/book-sales/",
+        "location": "Campbell Library, 77 Harrison Ave., Campbell, CA 95008",
+        "video": false,
+        "inventory": "The Friends’ sale page lists DVDs and Blu-rays for its December sale. March inventory has not been posted separately.",
+        "sessions": [{"date":"2027-03-13"}]
+      },
+      {
+        "match_title": "Los Altos",
+        "title": "Los Altos Library Friends Community Book Sale",
+        "source_url": "https://www.losaltoslibraryfriends.org/",
+        "location": "Los Altos Community Center, 97 Hillview Ave., Los Altos, CA 94022",
+        "video": false,
+        "inventory": "Fiction and nonfiction books and media for all ages, vintage items, puzzles and specials. Disc formats are not specified.",
+        "prices": "$1 or as marked for media and mass-market paperbacks; $2 or as marked for hardbacks and larger paperbacks; Sunday $5 per bag.",
+        "notes": "Credit cards and cash accepted; no checks. Bags provided for Sunday’s bag sale.",
+        "sessions": [
+          {"date":"2027-02-06", "start":"10:00", "end":"16:00", "label":"General sale"},
+          {"date":"2027-02-07", "start":"11:00", "end":"14:00", "label":"Bag sale"}
+        ]
+      }
+    ],
+    "overrides": {
+      "6aece6bc30b4d5b2f42beee2": {
+        "inventory": "Books and media from many genres; DVDs, VCDs, Blu-rays, CD and DVD box sets, CDs, audiobooks, games and software.",
+        "prices": "DVDs, VCDs and Blu-rays $1 each; disc box sets priced by disc count; music/software CDs 4 for $1; books $1.50 per inch; Sunday $5 per grocery bag of books and media.",
+        "preview": "Members’ preview Thursday, December 3, 5–8 p.m. Enter on the east side; memberships available at the door. Individual membership admits one; family membership admits the family.",
+        "notes": "Cash, checks, major credit cards and contactless payments accepted.",
+        "extra_sessions": [{"date":"2026-12-03", "start":"17:00", "end":"20:00", "label":"Members’ preview", "preview":true}]
+      },
+      "694b56f47f0b8a3e004e22fa": {
+        "inventory": "Hardcovers, paperbacks, Blu-rays, DVDs, audiobooks and music CDs in various languages.",
+        "prices": "Paperbacks from $0.50; fill a bag for $5 (members) or $8 (nonmembers); card payments on purchases over $5. Individual disc prices not posted."
+      },
+      "6a4ec0f3cca66c2f00a22487": {
+        "source_url": "https://www.campbellfol.org/book-sales/",
+        "inventory": "DVDs, Blu-rays, CDs, audiobooks, books, puzzles and games. The organizer also lists a boutique of volunteer-made items.",
+        "notes": "Bring a bag. Cash, check, Zelle, card or Venmo accepted."
+      }
+    }
+  },
+  "sjpl": {
+    "source_url": "https://sjpl.bibliocommons.com/v2/events?types=5d65e9ae2f3a81f8aeaabb9f",
+    "note": "Public library book-sale calendar; individual Friends groups may also announce sales separately."
+  },
+  "sunnyvale": {
+    "source_url": "https://fotsvl.org/book-sales/",
+    "note": "Dates are from the Friends’ public calendar and separate city library listings; inventory and shopping policies are from the organizer’s sale page.",
+    "supplements": [
+      {
+        "match_title": "Book Sale",
+        "title": "Friends of the Sunnyvale Public Library Book Sale",
+        "source_url": "https://sunnyvale.libcal.com/event/15979083",
+        "location": "Sunnyvale Public Library, 665 W. Olive Ave., Sunnyvale, CA 94086",
+        "video": true,
+        "inventory": "The Friends say these sales always carry DVDs and CDs, plus books. Specific titles aren’t posted.",
+        "prices": "Sunday: $5 per bag. Individual disc prices not posted.",
+        "preview": "Saturday: 9–10 a.m. for Friends members before the public sale. The Friends also list early admission for teachers and librarians with school ID.",
+        "sessions": [
+          {"date":"2027-01-16", "start":"09:00", "end":"10:00", "label":"Early access", "preview":true},
+          {"date":"2027-01-16", "start":"10:00", "end":"15:00", "label":"Public sale"},
+          {"date":"2027-01-17", "start":"12:00", "end":"15:00", "label":"$5 bag sale"}
+        ]
+      }
+    ],
+    "defaults": {
+      "video": true,
+      "inventory": "The Friends say these sales always carry DVDs and CDs, plus books. Specific titles aren’t posted.",
+      "prices": "Individual disc prices not posted.",
+      "preview": "Saturday: Friends members and teachers/librarians with school ID enter one hour before the public opening. The organizer says memberships can be purchased at the door ($10/year).",
+      "notes": "Check the Friends’ page for purchase limits and payment rules."
+    }
+  }
+}

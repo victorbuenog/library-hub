@@ -1,4 +1,4 @@
-"""Real HTTPS/uvicorn + PTY smoke. All state is temporary, never production."""
+"""Real HTTPS/uvicorn portal setup smoke. State is temporary, never production."""
 from datetime import datetime, timedelta, timezone
 import ipaddress
 import os
@@ -80,8 +80,17 @@ def smoke():
             env = {**os.environ, 'LIBRARY_HUB_DATA_DIR':str(temporary / 'state'),
                    'LIBRARY_HUB_ALLOWED_HOSTS':'127.0.0.1,localhost',
                    'LIBRARY_HUB_TRUSTED_ORIGINS':origin}
-            server = subprocess.Popen([sys.executable, '-m', 'uvicorn', 'hub.app:app', '--fd', str(listener.fileno()),
-                                       '--ssl-keyfile', str(keyfile), '--ssl-certfile', str(certfile), '--no-access-log'],
+            # Exercise the real ASGI entrypoint without contacting live catalogs.
+            bootstrap = '''
+import sys
+from hub import bibliocommons
+def unavailable(*args):
+    raise bibliocommons.ConnectorError('network_error')
+bibliocommons.fetch = unavailable
+import uvicorn
+uvicorn.run('hub.app:app', fd=int(sys.argv[1]), ssl_keyfile=sys.argv[2], ssl_certfile=sys.argv[3], access_log=False)
+'''
+            server = subprocess.Popen([sys.executable, '-c', bootstrap, str(listener.fileno()), str(keyfile), str(certfile)],
                                       env=env, cwd=ROOT, pass_fds=(listener.fileno(),),
                                       stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         try:
@@ -97,20 +106,63 @@ def smoke():
                     assert time.monotonic() < deadline, 'ASGI server did not become ready'
                     time.sleep(.1)
                 assert client.get('/api/items').status_code == 401
-                assert './hubctl admin' in client.get('/setup').text
+                assert 'name="password"' in client.get('/setup').text
                 password = secrets.token_urlsafe(24)
                 card, pin = secrets.token_urlsafe(18), secrets.token_urlsafe(18)
-                terminal_setup(['admin'], [(b'New dashboard password (14+ characters): ', password),
-                                           (b'Confirm dashboard password: ', password)], env)
-                terminal_setup(['connect', 'paloalto'], [(b'Library card number (hidden): ', card),
-                                                       (b'Library PIN/password (hidden): ', pin)], env)
-                page = client.get('/login')
-                csrf = re.search(r'name="csrf_token" value="([^"]+)"', page.text).group(1)
-                assert 'secure' in page.headers['set-cookie'].lower()
-                response = client.post('/login', data={'password':password, 'csrf_token':csrf}, headers={'origin':origin})
-                assert response.status_code == 303
+                if os.environ.get('LIBRARY_HUB_SMOKE_CHROMIUM'):
+                    # Native form navigation: do not synthesize Origin headers.
+                    # HTTP clients cannot catch referrer-policy/browser interactions.
+                    from playwright.sync_api import sync_playwright
+                    with sync_playwright() as playwright:
+                        browser = playwright.chromium.launch(
+                            executable_path=os.environ['LIBRARY_HUB_SMOKE_CHROMIUM'],
+                            headless=True)
+                        try:
+                            context = browser.new_context(ignore_https_errors=True)
+                            browser_page = context.new_page()
+                            browser_page.goto(origin+'/setup')
+                            browser_page.locator('[name=password]').fill(password)
+                            browser_page.locator('[name=confirm_password]').fill(password)
+                            with browser_page.expect_response(lambda r: r.request.method == 'POST' and r.url == origin+'/setup') as posted:
+                                browser_page.locator('button[type=submit]').click()
+                            origin_sent = posted.value.request.headers.get('origin')
+                            assert posted.value.status == 303, f'Native browser setup failed: HTTP {posted.value.status}, Origin={origin_sent}'
+                            assert origin_sent == origin
+                            browser_page.wait_for_url(origin+'/')
+                            browser_page.goto(origin+'/settings')
+                            account_form = browser_page.locator('form[action="/settings/paloalto"]')
+                            account_form.locator('[name=card_number]').fill(card)
+                            account_form.locator('[name=pin]').fill(pin)
+                            with browser_page.expect_response(lambda r: r.request.method == 'POST' and r.url == origin+'/settings/paloalto') as saved:
+                                account_form.locator('button[type=submit]').click()
+                            assert saved.value.status == 303
+                            browser_page.wait_for_url(origin+'/settings?saved=1')
+                            assert all(secret not in browser_page.content() for secret in (password,card,pin))
+                            browser_page.goto(origin+'/')
+                            browser_page.locator('form[action="/logout"] button').click()
+                            browser_page.wait_for_url(origin+'/login')
+                            browser_page.locator('[name=password]').fill(password)
+                            with browser_page.expect_response(lambda r: r.request.method == 'POST' and r.url == origin+'/login') as logged_in:
+                                browser_page.locator('button[type=submit]').click()
+                            assert logged_in.value.status == 303
+                            browser_page.wait_for_url(origin+'/')
+                            for cookie in context.cookies():
+                                client.cookies.set(cookie['name'], cookie['value'], domain='127.0.0.1', path='/')
+                            print('PASS real Chromium native setup/settings/logout/login forms; browser-generated trusted Origin; isolated synthetic credentials only')
+                        finally:
+                            browser.close()
+                else:
+                    setup_page = client.get('/setup')
+                    csrf_setup = re.search(r'name="csrf_token" value="([^"]+)"', setup_page.text).group(1)
+                    response = client.post('/setup', data={'password':password, 'confirm_password':password, 'csrf_token':csrf_setup}, headers={'origin':origin})
+                    assert response.status_code == 303
+                    page = client.get('/settings')
+                    csrf_settings = re.search(r'name="csrf_token" value="([^"]+)"', page.text).group(1)
+                    response = client.post('/settings/paloalto', data={'card_number':card,'pin':pin,'csrf_token':csrf_settings}, headers={'origin':origin})
+                    assert response.status_code == 303
                 page = client.get('/')
-                assert page.status_code == 200 and 'Awaiting first successful sync' in page.text
+                assert page.status_code == 200 and 'authentication not verified' in page.text.lower()
+                assert all(secret not in page.text for secret in (password, card, pin))
                 assert client.get('/api/items').json() == {'items':[]}
                 csrf = re.search(r'name="csrf_token" value="([^"]+)"', page.text).group(1)
                 assert client.post('/refresh', data={'csrf_token':'wrong'}, headers={'origin':origin}).status_code == 403
@@ -119,11 +171,16 @@ def smoke():
                 assert states['paloalto']['error_code'] == 'ConnectorUnavailable'
                 assert states['sjpl']['error_code'] == 'NotConfigured'
                 assert all(v['last_success'] is None for v in states.values())
+                local_export = subprocess.run([str(ROOT / 'hubctl'), 'export'], env=env, cwd=ROOT, capture_output=True, text=True, timeout=10)
+                assert local_export.returncode == 0
+                import json
+                assert json.loads(local_export.stdout)['items'] == []
+                assert all(secret not in local_export.stdout for secret in (password, card, pin))
                 assert client.get('/assets/style.css').status_code == 200
                 assert client.post('/logout', data={'csrf_token':csrf}, headers={'origin':origin}).status_code == 303
                 assert client.get('/api/items').status_code == 401
                 assert client.get('/', headers={'host':'attacker.invalid'}).status_code == 400
-            print('PASS real HTTPS uvicorn hub.app:app on loopback; private setup/API; PTY admin/connect with no echo; secure-cookie login; CSRF; explicit ConnectorUnavailable/NotConfigured; CSS; logout; Host rejection')
+            print('PASS HTTPS browser portal setup/settings; credential-safe responses; CSRF; explicit unverified ConnectorUnavailable/NotConfigured; sanitized local JSON export; CSS; logout; Host rejection (connector network mocked unavailable)')
         finally:
             server.terminate()
             output, errors = server.communicate(timeout=15)

@@ -9,9 +9,9 @@
 </head>
 <body>
   <div class="shell">
-    <header class="masthead"><a class="brand" href="/">Library<span>Hub</span></a><span class="private-tag">Private · read-only</span></header>
+    <header class="masthead"><a class="brand" href="{{ collection_url('loans') if collection_url is defined else '/' }}">Library<span>Hub</span></a><nav aria-label="Main navigation"><a href="{{ collection_url('loans') if collection_url is defined else '/' }}" {% if tab is defined and tab == 'loans' %}aria-current="page"{% endif %}>Loans</a> · <a href="{{ collection_url('holds') if collection_url is defined else '/?tab=holds' }}" {% if tab is defined and tab == 'holds' %}aria-current="page"{% endif %}>Holds</a> · <a href="{{ collection_url('calendar') if collection_url is defined else '/calendar' }}" {% if tab is defined and tab == 'calendar' %}aria-current="page"{% endif %}>Calendar</a> · <a href="/sales"{% if tab is defined and tab == 'sales' %} aria-current="page"{% endif %}>Sales</a> · <a href="/settings">Settings</a></nav><span class="private-tag">Private · read-only</span></header>
     <main>{% block content %}{% endblock %}</main>
-    <footer>Physical books &amp; more · Palo Alto / San José / Sunnyvale<br>Dates use America/Los_Angeles. No renewals or cancellations.</footer>
+    <footer>Library activity · Your libraries, together<br>Dates use America/Los_Angeles. No renewals or cancellations.</footer>
   </div>
 </body>
 </html>

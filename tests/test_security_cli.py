@@ -6,7 +6,6 @@ from pathlib import Path
 import subprocess
 import sys
 import threading
-import time
 
 from fastapi.testclient import TestClient
 import pytest
@@ -26,6 +25,10 @@ def store(tmp_path):
 
 
 def test_cli_only_hidden_terminal_setup(monkeypatch, capsys, tmp_path):
+    from hub import bibliocommons
+    def unavailable(*_):
+        raise bibliocommons.ConnectorError('network_error')
+    monkeypatch.setattr(bibliocommons, 'fetch', unavailable)
     monkeypatch.setenv('LIBRARY_HUB_DATA_DIR', str(tmp_path / 'state'))
     monkeypatch.setattr(sys.stdin, 'isatty', lambda: False)
     assert main(['admin']) == 2
@@ -83,21 +86,41 @@ def test_password_reset_revokes_sessions_and_login_rotates(store):
 
 def test_worker_runs_and_stops_without_overlapping(store):
     store.set_credentials('paloalto', Credentials('test', 'test'))
-    entered = threading.Event()
-    count = 0
+    first_entered = threading.Event()
+    release_first = threading.Event()
+    two_entered = threading.Event()
+    lock = threading.Lock()
+    count = active = max_active = 0
     def provider(*_):
-        nonlocal count
-        count += 1
-        entered.set()
-        return Snapshot(())
+        nonlocal count, active, max_active
+        with lock:
+            count += 1
+            active += 1
+            max_active = max(max_active, active)
+            call = count
+            if call == 1:
+                first_entered.set()
+            if call >= 2:
+                two_entered.set()
+        try:
+            if call == 1:
+                release_first.wait(10)
+            return Snapshot(())
+        finally:
+            with lock:
+                active -= 1
     worker = SyncWorker(SyncService(store, provider), interval=0.05)
     worker.start()
-    assert entered.wait(2)
-    deadline = time.monotonic()+2
-    while count < 2 and time.monotonic() < deadline:
-        time.sleep(.02)
-    worker.stop()
-    assert not worker.thread.is_alive() and count >= 2
+    try:
+        assert first_entered.wait(10), 'first sync did not start'
+        assert not two_entered.wait(0.2), 'a second sync overlapped the first'
+        release_first.set()
+        assert two_entered.wait(10), 'second sync did not start'
+    finally:
+        release_first.set()
+        worker.stop()
+    assert not worker.thread.is_alive()
+    assert count >= 2 and max_active == 1 and active == 0
     assert store.status()[0]['last_success']
 
 

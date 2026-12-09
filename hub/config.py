@@ -14,7 +14,7 @@ class Settings:
     allowed_hosts: tuple[str, ...] = DEFAULT_HOSTS
     trusted_origins: tuple[str, ...] = DEFAULT_ORIGINS
     worker_enabled: bool = True
-    sync_interval: int = 3600
+    sync_interval: int = 14400
     session_seconds: int = 28800
     max_request_bytes: int = 8192
 

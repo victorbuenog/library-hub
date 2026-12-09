@@ -1,0 +1,647 @@
+{
+  "paloalto": {
+    "source_url": "https://library.cityofpaloalto.org/locations/",
+    "verified_on": "2026-11-17",
+    "branches": [
+      {
+        "name": "Mitchell Park Library",
+        "address": "3700 Middlefield Rd, Palo Alto, CA 94303",
+        "hours": {
+          "Monday": "10:00 AM–9:00 PM",
+          "Tuesday": "10:00 AM–9:00 PM",
+          "Wednesday": "10:00 AM–9:00 PM",
+          "Thursday": "10:00 AM–9:00 PM",
+          "Friday": "10:00 AM–6:00 PM",
+          "Saturday": "10:00 AM–6:00 PM",
+          "Sunday": "10:00 AM–6:00 PM"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=3700+Middlefield+Rd%2C+Palo+Alto%2C+CA+94303",
+        "source_url": "https://library.cityofpaloalto.org/locations/m/"
+      },
+      {
+        "name": "Rinconada Library",
+        "address": "1213 Newell Rd., Palo Alto, CA 94303",
+        "hours": {
+          "Monday": "10:00 AM–6:00 PM",
+          "Tuesday": "10:00 AM–6:00 PM",
+          "Wednesday": "10:00 AM–6:00 PM",
+          "Thursday": "12:00 PM–8:00 PM",
+          "Friday": "10:00 AM–6:00 PM",
+          "Saturday": "10:00 AM–6:00 PM",
+          "Sunday": "10:00 AM–6:00 PM"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=1213+Newell+Rd.%2C+Palo+Alto%2C+CA+94303",
+        "source_url": "https://library.cityofpaloalto.org/locations/r/"
+      },
+      {
+        "name": "Children's Library",
+        "address": "1276 Harriet Street, Palo Alto, CA 94301",
+        "hours": {
+          "Monday": "Closed",
+          "Tuesday": "10:00 AM–6:00 PM",
+          "Wednesday": "10:00 AM–6:00 PM",
+          "Thursday": "10:00 AM–6:00 PM",
+          "Friday": "10:00 AM–6:00 PM",
+          "Saturday": "10:00 AM–6:00 PM",
+          "Sunday": "Closed"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=1276+Harriet+Street%2C+Palo+Alto%2C+CA+94301",
+        "source_url": "https://library.cityofpaloalto.org/locations/c/"
+      },
+      {
+        "name": "Downtown Library",
+        "address": "270 Forest Ave., Palo Alto, CA 94301",
+        "hours": {
+          "Monday": "Closed",
+          "Tuesday": "10:00 AM–6:00 PM",
+          "Wednesday": "10:00 AM–6:00 PM",
+          "Thursday": "10:00 AM–6:00 PM",
+          "Friday": "10:00 AM–6:00 PM",
+          "Saturday": "10:00 AM–6:00 PM",
+          "Sunday": "Closed"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=270+Forest+Ave.%2C+Palo+Alto%2C+CA+94301",
+        "source_url": "https://library.cityofpaloalto.org/locations/d/"
+      },
+      {
+        "name": "College Terrace Library",
+        "address": "2300 Wellesley St., Palo Alto, CA 94306",
+        "hours": {
+          "Monday": "Closed",
+          "Tuesday": "10:00 AM–6:00 PM",
+          "Wednesday": "10:00 AM–6:00 PM",
+          "Thursday": "10:00 AM–6:00 PM",
+          "Friday": "10:00 AM–6:00 PM",
+          "Saturday": "10:00 AM–6:00 PM",
+          "Sunday": "Closed"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=2300+Wellesley+St.%2C+Palo+Alto%2C+CA+94306",
+        "source_url": "https://library.cityofpaloalto.org/locations/t/"
+      }
+    ]
+  },
+  "sccl": {
+    "source_url": "https://sccld.org/locations/",
+    "verified_on": "2026-11-17",
+    "branches": [
+      {
+        "name": "Campbell Library",
+        "address": "77 Harrison Ave., Campbell, CA 95008",
+        "hours": {
+          "Monday": "10:00 AM–9:00 PM",
+          "Tuesday": "10:00 AM–9:00 PM",
+          "Wednesday": "10:00 AM–9:00 PM",
+          "Thursday": "10:00 AM–6:00 PM",
+          "Friday": "10:00 AM–6:00 PM",
+          "Saturday": "10:00 AM–6:00 PM",
+          "Sunday": "10:00 AM–6:00 PM"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=77+Harrison+Ave.%2C+Campbell%2C+CA+95008",
+        "source_url": "https://sccld.org/locations/campbell/"
+      },
+      {
+        "name": "Cupertino Library",
+        "address": "10800 Torre Avenue, Cupertino, CA 95014",
+        "hours": {
+          "Monday": "10:00 AM–9:00 PM",
+          "Tuesday": "10:00 AM–9:00 PM",
+          "Wednesday": "10:00 AM–9:00 PM",
+          "Thursday": "10:00 AM–9:00 PM",
+          "Friday": "10:00 AM–9:00 PM",
+          "Saturday": "10:00 AM–6:30 PM",
+          "Sunday": "10:00 AM–6:30 PM"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=10800+Torre+Avenue%2C+Cupertino%2C+CA+95014",
+        "source_url": "https://sccld.org/locations/cupertino/"
+      },
+      {
+        "name": "Gilroy Library",
+        "address": "350 W. Sixth Street, Gilroy, CA 95020",
+        "hours": {
+          "Monday": "1:00 PM–9:00 PM",
+          "Tuesday": "1:00 PM–9:00 PM",
+          "Wednesday": "1:00 PM–9:00 PM",
+          "Thursday": "10:00 AM–6:00 PM",
+          "Friday": "10:00 AM–6:00 PM",
+          "Saturday": "10:00 AM–6:00 PM",
+          "Sunday": "1:00 PM–5:00 PM"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=350+W.+Sixth+Street%2C+Gilroy%2C+CA+95020",
+        "source_url": "https://sccld.org/locations/gilroy/"
+      },
+      {
+        "name": "Los Altos Library",
+        "address": "13 S. San Antonio Road, Los Altos, CA 94022",
+        "hours": {
+          "Monday": "10:00 AM–9:00 PM",
+          "Tuesday": "10:00 AM–9:00 PM",
+          "Wednesday": "10:00 AM–9:00 PM",
+          "Thursday": "10:00 AM–9:00 PM",
+          "Friday": "10:00 AM–7:00 PM",
+          "Saturday": "10:00 AM–7:00 PM",
+          "Sunday": "10:00 AM–7:00 PM"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=13+S.+San+Antonio+Road%2C+Los+Altos%2C+CA+94022",
+        "source_url": "https://sccld.org/locations/losaltos/"
+      },
+      {
+        "name": "Milpitas Library",
+        "address": "160 North Main Street, Milpitas, CA 95035",
+        "hours": {
+          "Monday": "10:00 AM–9:00 PM",
+          "Tuesday": "10:00 AM–9:00 PM",
+          "Wednesday": "10:00 AM–9:00 PM",
+          "Thursday": "10:00 AM–9:00 PM",
+          "Friday": "10:00 AM–7:00 PM",
+          "Saturday": "10:00 AM–7:00 PM",
+          "Sunday": "10:00 AM–7:00 PM"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=160+North+Main+Street%2C+Milpitas%2C+CA+95035",
+        "source_url": "https://sccld.org/locations/milpitas/"
+      },
+      {
+        "name": "Morgan Hill Library",
+        "address": "660 West Main Ave., Morgan Hill, CA 95037",
+        "hours": {
+          "Monday": "12:00 PM–9:00 PM",
+          "Tuesday": "12:00 PM–9:00 PM",
+          "Wednesday": "12:00 PM–9:00 PM",
+          "Thursday": "10:00 AM–6:00 PM",
+          "Friday": "10:00 AM–6:00 PM",
+          "Saturday": "10:00 AM–6:00 PM",
+          "Sunday": "1:00 PM–5:00 PM"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=660+West+Main+Ave.%2C+Morgan+Hill%2C+CA+95037",
+        "source_url": "https://sccld.org/locations/morganhill/"
+      },
+      {
+        "name": "Saratoga Library",
+        "address": "13650 Saratoga Avenue, Saratoga, CA 95070",
+        "hours": {
+          "Monday": "10:00 AM–9:00 PM",
+          "Tuesday": "10:00 AM–9:00 PM",
+          "Wednesday": "10:00 AM–6:00 PM",
+          "Thursday": "10:00 AM–6:00 PM",
+          "Friday": "10:00 AM–6:00 PM",
+          "Saturday": "10:00 AM–6:00 PM",
+          "Sunday": "10:00 AM–6:00 PM"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=13650+Saratoga+Avenue%2C+Saratoga%2C+CA+95070",
+        "source_url": "https://sccld.org/locations/saratoga/"
+      },
+      {
+        "name": "Woodland Branch Library",
+        "address": "1975 Grant Road, Los Altos, CA 94024",
+        "hours": {
+          "Monday": "11:00 AM–8:00 PM",
+          "Tuesday": "11:00 AM–8:00 PM",
+          "Wednesday": "11:00 AM–8:00 PM",
+          "Thursday": "11:00 AM–5:00 PM",
+          "Friday": "11:00 AM–5:00 PM",
+          "Saturday": "11:00 AM–5:00 PM",
+          "Sunday": "11:00 AM–5:00 PM"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=1975+Grant+Road%2C+Los+Altos%2C+CA+94024",
+        "source_url": "https://sccld.org/locations/woodland/"
+      }
+    ]
+  },
+  "sunnyvale": {
+    "source_url": "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/4302dd3",
+    "verified_on": "2026-11-17",
+    "branches": [
+      {
+        "name": "Sunnyvale Public Library (SPL)",
+        "address": "665 W. Olive Ave., Sunnyvale, CA 94086",
+        "hours": {
+          "monday": "10 a.m.–9 p.m.",
+          "tuesday": "10 a.m.–9 p.m.",
+          "wednesday": "10 a.m.–9 p.m.",
+          "thursday": "10 a.m.–9 p.m.",
+          "friday": "10 a.m.–6 p.m.",
+          "saturday": "10 a.m.–6 p.m.",
+          "sunday": "1–6 p.m."
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=665+W.+Olive+Ave.%2C+Sunnyvale%2C+CA+94086",
+        "source_url": "https://www.library.sunnyvale.ca.gov/about-us/locations-hours"
+      },
+      {
+        "name": "Lakewood Branch Library and Learning Center",
+        "address": "760 Lakechime Drive, Sunnyvale, CA 94089",
+        "hours": {
+          "Monday": "10:00 AM–7:00 PM",
+          "Tuesday": "10:00 AM–7:00 PM",
+          "Wednesday": "10:00 AM–7:00 PM",
+          "Thursday": "10:00 AM–5:00 PM",
+          "Friday": "10:00 AM–5:00 PM",
+          "Saturday": "10:00 AM–5:00 PM",
+          "Sunday": "Closed"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=760+Lakechime+Drive%2C+Sunnyvale%2C+CA+94089",
+        "source_url": "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/4302dd3"
+      }
+    ]
+  },
+  "mountainview": {
+    "source_url": "https://library.mountainview.gov/visit/hours-location",
+    "verified_on": "2026-11-17",
+    "branches": [
+      {
+        "name": "Mountain View Public Library",
+        "address": "585 Franklin Street, Mountain View, CA 94041",
+        "hours": {
+          "Monday": "10:00 a.m.–9:00 p.m.",
+          "Tuesday": "10:00 a.m.–9:00 p.m.",
+          "Wednesday": "10:00 a.m.–9:00 p.m.",
+          "Thursday": "10:00 a.m.–9:00 p.m.",
+          "Friday": "10:00 a.m.–6:00 p.m.",
+          "Saturday": "10:00 a.m.–6:00 p.m.",
+          "Sunday": "12:00–6:00 p.m."
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=585+Franklin+Street%2C+Mountain+View%2C+CA+94041",
+        "source_url": "https://library.mountainview.gov/visit/hours-location"
+      }
+    ]
+  },
+  "sjpl": {
+    "source_url": "https://www.sjpl.org/locations-table/",
+    "verified_on": "2026-11-17",
+    "branches": [
+      {
+        "name": "Almaden Branch Library",
+        "address": "6445 Camden Avenue, San Jose, CA 95120",
+        "hours": {
+          "Monday": "2 PM–6 PM",
+          "Tuesday": "10 AM–7 PM",
+          "Wednesday": "10 AM–7 PM",
+          "Thursday": "10 AM–7 PM",
+          "Friday": "2 PM–6 PM",
+          "Saturday": "10 AM–6 PM",
+          "Sunday": "Closed"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=6445+Camden+Avenue%2C+San+Jose%2C+CA+95120",
+        "source_url": "https://www.sjpl.org/locations-table/"
+      },
+      {
+        "name": "Alviso Branch Library",
+        "address": "5050 N 1st St, San Jose, CA 95002",
+        "hours": {
+          "Monday": "2 PM–6 PM",
+          "Tuesday": "10 AM–7 PM",
+          "Wednesday": "10 AM–7 PM",
+          "Thursday": "10 AM–7 PM",
+          "Friday": "2 PM–6 PM",
+          "Saturday": "10 AM–6 PM",
+          "Sunday": "12 PM–5 PM"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5050+N+1st+St%2C+San+Jose%2C+CA+95002",
+        "source_url": "https://www.sjpl.org/locations-table/"
+      },
+      {
+        "name": "Bascom Branch Library",
+        "address": "1000 South Bascom Avenue, San Jose, CA 95128",
+        "hours": {
+          "Monday": "1 PM–7 PM",
+          "Tuesday": "10 AM–7 PM",
+          "Wednesday": "10 AM–7 PM",
+          "Thursday": "10 AM–7 PM",
+          "Friday": "12 PM–6 PM",
+          "Saturday": "10 AM–6 PM",
+          "Sunday": "12 PM–5 PM"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=1000+South+Bascom+Avenue%2C+San+Jose%2C+CA+95128",
+        "source_url": "https://www.sjpl.org/locations-table/"
+      },
+      {
+        "name": "Berryessa Branch Library",
+        "address": "3355 Noble Avenue, San Jose, CA 95132",
+        "hours": {
+          "Monday": "2 PM–6 PM",
+          "Tuesday": "10 AM–7 PM",
+          "Wednesday": "10 AM–7 PM",
+          "Thursday": "10 AM–7 PM",
+          "Friday": "2 PM–6 PM",
+          "Saturday": "10 AM–6 PM",
+          "Sunday": "12 PM–5 PM"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=3355+Noble+Avenue%2C+San+Jose%2C+CA+95132",
+        "source_url": "https://www.sjpl.org/locations-table/"
+      },
+      {
+        "name": "Biblioteca Latinoamericana Branch Library",
+        "address": "921 South 1st Street, San Jose, CA 95110",
+        "hours": {
+          "Monday": "2 PM–6 PM",
+          "Tuesday": "10 AM–7 PM",
+          "Wednesday": "10 AM–7 PM",
+          "Thursday": "10 AM–7 PM",
+          "Friday": "2 PM–6 PM",
+          "Saturday": "10 AM–6 PM",
+          "Sunday": "12 PM–5 PM"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=921+South+1st+Street%2C+San+Jose%2C+CA+95110",
+        "source_url": "https://www.sjpl.org/locations-table/"
+      },
+      {
+        "name": "Calabazas Branch Library",
+        "address": "1230 South Blaney Avenue, San Jose, CA 95129",
+        "hours": {
+          "Monday": "2 PM–6 PM",
+          "Tuesday": "10 AM–7 PM",
+          "Wednesday": "10 AM–7 PM",
+          "Thursday": "10 AM–7 PM",
+          "Friday": "2 PM–6 PM",
+          "Saturday": "10 AM–6 PM",
+          "Sunday": "Closed"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=1230+South+Blaney+Avenue%2C+San+Jose%2C+CA+95129",
+        "source_url": "https://www.sjpl.org/locations-table/"
+      },
+      {
+        "name": "Cambrian Branch Library",
+        "address": "1780 Hillsdale Avenue, San Jose, CA 95124",
+        "hours": {
+          "Monday": "2 PM–6 PM",
+          "Tuesday": "10 AM–7 PM",
+          "Wednesday": "10 AM–7 PM",
+          "Thursday": "10 AM–7 PM",
+          "Friday": "2 PM–6 PM",
+          "Saturday": "10 AM–6 PM",
+          "Sunday": "12 PM–5 PM"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=1780+Hillsdale+Avenue%2C+San+Jose%2C+CA+95124",
+        "source_url": "https://www.sjpl.org/locations-table/"
+      },
+      {
+        "name": "Dr. Martin Luther King, Jr. Library",
+        "address": "150 East San Fernando Street, San Jose, CA 95112",
+        "hours": {
+          "Monday": "8 AM–8 PM",
+          "Tuesday": "8 AM–8 PM",
+          "Wednesday": "8 AM–8 PM",
+          "Thursday": "8 AM–8 PM",
+          "Friday": "8 AM–6 PM",
+          "Saturday": "8 AM–6 PM",
+          "Sunday": "1 PM–6 PM"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=150+East+San+Fernando+Street%2C+San+Jose%2C+CA+95112",
+        "source_url": "https://www.sjpl.org/locations-table/"
+      },
+      {
+        "name": "Dr. Roberto Cruz Alum Rock Branch Library",
+        "address": "3090 Alum Rock Avenue, San Jose, CA 95127",
+        "hours": {
+          "Monday": "1 PM–7 PM",
+          "Tuesday": "10 AM–7 PM",
+          "Wednesday": "10 AM–7 PM",
+          "Thursday": "10 AM–7 PM",
+          "Friday": "12 PM–6 PM",
+          "Saturday": "10 AM–6 PM",
+          "Sunday": "12 PM–5 PM"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=3090+Alum+Rock+Avenue%2C+San+Jose%2C+CA+95127",
+        "source_url": "https://www.sjpl.org/locations-table/"
+      },
+      {
+        "name": "East San José Carnegie Branch Library",
+        "address": "1102 East Santa Clara Street, San Jose, CA 95116",
+        "hours": {
+          "Monday": "2 PM–6 PM",
+          "Tuesday": "10 AM–7 PM",
+          "Wednesday": "10 AM–7 PM",
+          "Thursday": "10 AM–7 PM",
+          "Friday": "2 PM–6 PM",
+          "Saturday": "10 AM–6 PM",
+          "Sunday": "12 PM–5 PM"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=1102+East+Santa+Clara+Street%2C+San+Jose%2C+CA+95116",
+        "source_url": "https://www.sjpl.org/locations-table/"
+      },
+      {
+        "name": "Edenvale Branch Library",
+        "address": "101 Branham Lane East, San Jose, CA 95111",
+        "hours": {
+          "Monday": "1 PM–7 PM",
+          "Tuesday": "10 AM–7 PM",
+          "Wednesday": "10 AM–7 PM",
+          "Thursday": "10 AM–7 PM",
+          "Friday": "12 PM–6 PM",
+          "Saturday": "10 AM–6 PM",
+          "Sunday": "12 PM–5 PM"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=101+Branham+Lane+East%2C+San+Jose%2C+CA+95111",
+        "source_url": "https://www.sjpl.org/locations-table/"
+      },
+      {
+        "name": "Educational Park Branch Library",
+        "address": "1772 Educational Park Drive, San Jose, CA 95133",
+        "hours": {
+          "Monday": "1 PM–7 PM",
+          "Tuesday": "10 AM–7 PM",
+          "Wednesday": "10 AM–7 PM",
+          "Thursday": "10 AM–7 PM",
+          "Friday": "12 PM–6 PM",
+          "Saturday": "10 AM–6 PM",
+          "Sunday": "12 PM–5 PM"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=1772+Educational+Park+Drive%2C+San+Jose%2C+CA+95133",
+        "source_url": "https://www.sjpl.org/locations-table/"
+      },
+      {
+        "name": "Evergreen Branch Library",
+        "address": "2635 Aborn Road, San Jose, CA 95121",
+        "hours": {
+          "Monday": "1 PM–7 PM",
+          "Tuesday": "10 AM–7 PM",
+          "Wednesday": "10 AM–7 PM",
+          "Thursday": "10 AM–7 PM",
+          "Friday": "12 PM–6 PM",
+          "Saturday": "10 AM–6 PM",
+          "Sunday": "12 PM–5 PM"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=2635+Aborn+Road%2C+San+Jose%2C+CA+95121",
+        "source_url": "https://www.sjpl.org/locations-table/"
+      },
+      {
+        "name": "Hillview Branch Library",
+        "address": "1600 Hopkins Drive, San Jose, CA 95122",
+        "hours": {
+          "Monday": "1 PM–7 PM",
+          "Tuesday": "10 AM–7 PM",
+          "Wednesday": "10 AM–7 PM",
+          "Thursday": "10 AM–7 PM",
+          "Friday": "12 PM–6 PM",
+          "Saturday": "10 AM–6 PM",
+          "Sunday": "12 PM–5 PM"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=1600+Hopkins+Drive%2C+San+Jose%2C+CA+95122",
+        "source_url": "https://www.sjpl.org/locations-table/"
+      },
+      {
+        "name": "Joyce Ellington Branch Library",
+        "address": "491 East Empire Street, San Jose, CA 95112",
+        "hours": {
+          "Monday": "1 PM–7 PM",
+          "Tuesday": "10 AM–7 PM",
+          "Wednesday": "10 AM–7 PM",
+          "Thursday": "10 AM–7 PM",
+          "Friday": "12 PM–6 PM",
+          "Saturday": "10 AM–6 PM",
+          "Sunday": "12 PM–5 PM"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=491+East+Empire+Street%2C+San+Jose%2C+CA+95112",
+        "source_url": "https://www.sjpl.org/locations-table/"
+      },
+      {
+        "name": "Mt. Pleasant Neighborhood Library (Bridge Branch)",
+        "address": "3411 Rocky Mountain Drive, San Jose, CA 95127",
+        "hours": {
+          "Monday": "9 AM–1 PM",
+          "Tuesday": "9 AM–1 PM",
+          "Wednesday": "9 AM–1 PM",
+          "Thursday": "9 AM–1 PM",
+          "Friday": "2 PM–6 PM",
+          "Saturday": "10 AM–2 PM",
+          "Sunday": "Closed"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=3411+Rocky+Mountain+Drive%2C+San+Jose%2C+CA+95127",
+        "source_url": "https://www.sjpl.org/locations-table/"
+      },
+      {
+        "name": "Pearl Avenue Branch Library",
+        "address": "4270 Pearl Avenue, San Jose, CA 95136",
+        "hours": {
+          "Monday": "2 PM–6 PM",
+          "Tuesday": "10 AM–7 PM",
+          "Wednesday": "10 AM–7 PM",
+          "Thursday": "10 AM–7 PM",
+          "Friday": "2 PM–6 PM",
+          "Saturday": "10 AM–6 PM",
+          "Sunday": "Closed"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=4270+Pearl+Avenue%2C+San+Jose%2C+CA+95136",
+        "source_url": "https://www.sjpl.org/locations-table/"
+      },
+      {
+        "name": "Rose Garden Branch Library",
+        "address": "1580 Naglee Avenue, San Jose, CA 95126",
+        "hours": {
+          "Monday": "2 PM–6 PM",
+          "Tuesday": "10 AM–7 PM",
+          "Wednesday": "10 AM–7 PM",
+          "Thursday": "10 AM–7 PM",
+          "Friday": "2 PM–6 PM",
+          "Saturday": "10 AM–6 PM",
+          "Sunday": "Closed"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=1580+Naglee+Avenue%2C+San+Jose%2C+CA+95126",
+        "source_url": "https://www.sjpl.org/locations-table/"
+      },
+      {
+        "name": "Santa Teresa Branch Library",
+        "address": "290 International Circle, San Jose, CA 95119",
+        "hours": {
+          "Monday": "2 PM–6 PM",
+          "Tuesday": "10 AM–7 PM",
+          "Wednesday": "10 AM–7 PM",
+          "Thursday": "10 AM–7 PM",
+          "Friday": "2 PM–6 PM",
+          "Saturday": "10 AM–6 PM",
+          "Sunday": "Closed"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=290+International+Circle%2C+San+Jose%2C+CA+95119",
+        "source_url": "https://www.sjpl.org/locations-table/"
+      },
+      {
+        "name": "Seven Trees Branch Library",
+        "address": "3590 Cas Drive, San Jose, CA 95111",
+        "hours": {
+          "Monday": "1 PM–7 PM",
+          "Tuesday": "10 AM–7 PM",
+          "Wednesday": "10 AM–7 PM",
+          "Thursday": "10 AM–7 PM",
+          "Friday": "12 PM–6 PM",
+          "Saturday": "10 AM–6 PM",
+          "Sunday": "12 PM–5 PM"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=3590+Cas+Drive%2C+San+Jose%2C+CA+95111",
+        "source_url": "https://www.sjpl.org/locations-table/"
+      },
+      {
+        "name": "Tully Community Branch Library",
+        "address": "880 Tully Road, San Jose, CA 95111",
+        "hours": {
+          "Monday": "1 PM–7 PM",
+          "Tuesday": "10 AM–7 PM",
+          "Wednesday": "10 AM–7 PM",
+          "Thursday": "10 AM–7 PM",
+          "Friday": "12 PM–6 PM",
+          "Saturday": "10 AM–6 PM",
+          "Sunday": "12 PM–5 PM"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=880+Tully+Road%2C+San+Jose%2C+CA+95111",
+        "source_url": "https://www.sjpl.org/locations-table/"
+      },
+      {
+        "name": "Village Square Branch Library",
+        "address": "4001 Evergreen Village Square, San Jose, CA 95135",
+        "hours": {
+          "Monday": "2 PM–6 PM",
+          "Tuesday": "10 AM–7 PM",
+          "Wednesday": "10 AM–7 PM",
+          "Thursday": "10 AM–7 PM",
+          "Friday": "2 PM–6 PM",
+          "Saturday": "10 AM–6 PM",
+          "Sunday": "Closed"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=4001+Evergreen+Village+Square%2C+San+Jose%2C+CA+95135",
+        "source_url": "https://www.sjpl.org/locations-table/"
+      },
+      {
+        "name": "Vineland Branch Library",
+        "address": "1450 Blossom Hill Road, San Jose, CA 95118",
+        "hours": {
+          "Monday": "2 PM–6 PM",
+          "Tuesday": "10 AM–7 PM",
+          "Wednesday": "10 AM–7 PM",
+          "Thursday": "10 AM–7 PM",
+          "Friday": "2 PM–6 PM",
+          "Saturday": "10 AM–6 PM",
+          "Sunday": "12 PM–5 PM"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=1450+Blossom+Hill+Road%2C+San+Jose%2C+CA+95118",
+        "source_url": "https://www.sjpl.org/locations-table/"
+      },
+      {
+        "name": "West Valley Branch Library",
+        "address": "1243 San Tomas Aquino Road, San Jose, CA 95117",
+        "hours": {
+          "Monday": "1 PM–7 PM",
+          "Tuesday": "10 AM–7 PM",
+          "Wednesday": "10 AM–7 PM",
+          "Thursday": "10 AM–7 PM",
+          "Friday": "12 PM–6 PM",
+          "Saturday": "10 AM–6 PM",
+          "Sunday": "12 PM–5 PM"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=1243+San+Tomas+Aquino+Road%2C+San+Jose%2C+CA+95117",
+        "source_url": "https://www.sjpl.org/locations-table/"
+      },
+      {
+        "name": "Willow Glen Branch Library",
+        "address": "1157 Minnesota Avenue, San Jose, CA 95125",
+        "hours": {
+          "Monday": "2 PM–6 PM",
+          "Tuesday": "10 AM–7 PM",
+          "Wednesday": "10 AM–7 PM",
+          "Thursday": "10 AM–7 PM",
+          "Friday": "2 PM–6 PM",
+          "Saturday": "10 AM–6 PM",
+          "Sunday": "Closed"
+        },
+        "directions_url": "https://www.google.com/maps/dir/?api=1&destination=1157+Minnesota+Avenue%2C+San+Jose%2C+CA+95125",
+        "source_url": "https://www.sjpl.org/locations-table/"
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+<nav class="filters" aria-label="Library filter"><span class="filter-label">Library</span><a href="{{ filter_url(library='') }}" {% if not selected %}aria-current="page"{% endif %}>All libraries</a>{% for key,name in libraries.items() %}<a href="{{ filter_url(library=key) }}" {% if selected == key %}aria-current="page"{% endif %}>{{ name }}</a>{% endfor %}</nav>
+<nav class="filters media-filters" aria-label="Media filter"><span class="filter-label">Media</span><a href="{{ filter_url(media='') }}" {% if not selected_media %}aria-current="page"{% endif %}>All media</a>{% for key,name in media_types.items() %}<a href="{{ filter_url(media=key) }}" {% if selected_media == key %}aria-current="page"{% endif %}>{{ name }}</a>{% endfor %}</nav>
+<form method="get" action="{{ '/calendar' if tab == 'calendar' else '/' }}" class="settings-form" aria-label="Card filter">
+  {% if selected %}<input type="hidden" name="library" value="{{ selected }}">{% endif %}
+  {% if selected_media %}<input type="hidden" name="media" value="{{ selected_media }}">{% endif %}
+  {% if tab == 'calendar' and request.query_params.get('month') %}<input type="hidden" name="month" value="{{ request.query_params.get('month') }}">{% endif %}
+  {% if tab == 'holds' %}<input type="hidden" name="tab" value="holds">{% endif %}
+  {% if tab != 'calendar' and view == 'grid' %}<input type="hidden" name="view" value="grid">{% endif %}
+  <label for="card-filter">Card<select id="card-filter" name="card"><option value="" {% if not selected_card %}selected{% endif %}>All cards</option>{% for card in cards %}<option value="{{ card.card_id }}" {% if selected_card == card.card_id %}selected{% endif %}>{% if not selected %}{{ card.library_name }} · {% endif %}{{ card.label }}</option>{% endfor %}</select></label>
+  <button type="submit" class="secondary">Apply card filter</button>
+</form>
+{% if has_unclassified %}<p class="notice warn" role="status">Some items have an unverified material format and appear under Other. Their physical or digital format is not confirmed; automatic reminders exclude these items.</p>{% endif %}

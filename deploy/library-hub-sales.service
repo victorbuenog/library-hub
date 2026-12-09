@@ -1,0 +1,18 @@
+[Unit]
+Description=Refresh public Library Hub book and media sale listings
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/tank/Projects/Hermes/library-hub
+ExecStart=/tank/Projects/Hermes/library-hub/.venv/bin/python -m hub.sale_sources %h/.local/share/library-hub
+Environment=PYTHONDONTWRITEBYTECODE=1
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/.local/share/library-hub/public-sales
+InaccessiblePaths=%h/.local/share/library-hub/fernet.key %h/.local/share/library-hub/hub.sqlite3 %h/.local/share/library-hub/backups %h/.local/share/library-hub/cover-cache
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+TimeoutStartSec=90
